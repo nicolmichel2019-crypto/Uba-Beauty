@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uba Beauty · Tienda de Maquillaje</title>
+<title>Uba Beaty · Maquillaje virtual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -115,7 +115,8 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 .vd{background:none;border:0;color:var(--berry);font:500 .85rem Inter,sans-serif;cursor:pointer;text-decoration:underline;padding:0;align-self:flex-start}
 .pic,.card h3{cursor:pointer}
 @media(max-width:760px){.md{grid-template-columns:1fr}}
-  /* CAMBIO 1: estilos de la ventanita al agregar un producto */
+
+/* CAMBIO 1: estilos de la ventanita al agregar un producto */
 .ask{position:fixed;inset:0;background:rgba(47,58,47,.45);z-index:70;display:grid;place-items:center;padding:16px}.ask[hidden]{display:none}
 .askb{background:#fff;border:1px solid var(--line);border-radius:24px;max-width:380px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 44px rgba(47,58,47,.2)}
 .askb .ico{font-size:2.2rem;line-height:1}.askb h3{font-size:1.35rem;margin:8px 0 6px;color:var(--ink)}.askb p{margin:0 0 18px;color:var(--mut);font-size:.95rem}
@@ -123,10 +124,9 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 </style>
 </head>
 <body>
-  
 <div class="top">🌸 Compras desde $150.000 COP: tejido gratis · Envíos a toda Colombia</div>
 <header>
-<div class="logo">Uba<span>Beauty</span></div>
+<div class="logo">Uba<span>Beaty</span></div>
 <nav><a href="#beneficios">Beneficios</a><a href="#catalogo">Catálogo</a><a href="#tejidos">Tejidos</a><a class="cartbtn" href="#tienda">🛍️ Carrito (<span id="cnt">0</span>)</a></nav>
 </header>
 
@@ -142,7 +142,7 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 <div class="mq"><div><span>✨ Envíos a toda Colombia</span><span>🎁 Tejido gratis desde $150.000</span><span>🧶 Hecho a mano</span><span>💄 Marcas Trendy y Engol</span><span>🔥 Lo más pedido y en tendencia</span><span>✨ Envíos a toda Colombia</span><span>🎁 Tejido gratis desde $150.000</span><span>🧶 Hecho a mano</span><span>💕 Cuidado para toda la familia</span><span>🌿 Productos suaves con tu piel</span></div></div>
 <section id="categorias"><div class="head"><h2>Compra por categoría</h2><p>Encuentra lo que buscas en un toque</p></div><div class="tiles"><a class="tile" href="#catalogo" data-cat="Labios"><span>💄</span>Labios</a><a class="tile" href="#catalogo" data-cat="Rostro"><span>🌸</span>Rostro</a><a class="tile" href="#catalogo" data-cat="Ojos"><span>👁️</span>Ojos</a><a class="tile" href="#catalogo" data-cat="Cejas y pestañas"><span>✨</span>Cejas y pestañas</a><a class="tile" href="#catalogo" data-cat="Kits"><span>🎁</span>Kits</a><a class="tile" href="#catalogo" data-cat="Tejidos"><span>🧶</span>Tejidos</a></div></section>
 <section id="beneficios">
-<div class="head"><h2>Por qué Uba Beauty</h2><p>Pequeños detalles que hacen tu compra especial</p></div>
+<div class="head"><h2>Por qué Uba Beaty</h2><p>Pequeños detalles que hacen tu compra especial</p></div>
 <div class="perks">
 <div class="perk"><div class="i">🎁</div><h3>Tejido gratis</h3><p>En compras de maquillaje desde $150.000 COP elige un llavero o accesorio tejido.</p></div>
 <div class="perk"><div class="i">🧶</div><h3>Hecho a mano</h3><p>Los tejidos también se venden por separado si aún no llegas al monto.</p></div>
@@ -161,21 +161,15 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 </div>
 <div class="grid" id="grid"></div>
 </section>
-  
 
-<!-- NUEVO VITRINA TEJIDOS: vitrina dedicada para mostrar los tejidos hechos a mano -->
 <section id="tejidos">
-<div class="knit-wrap">
-  <div class="knit-top">
-    <div class="big">🧶</div>
-    <div>
-      <h2>Catálogo de tejidos hechos a mano</h2>
-      <p>Piezas únicas elaboradas a crochet. Llévalas como regalo en compras de maquillaje desde $150.000 o pídelas por separado.</p>
-    </div>
-    <button class="btn b3" type="button" data-cat="Tejidos">Filtrar en catálogo</button>
-  </div>
-  <div class="knit-status" id="knitStatus"></div>
-  <div class="knit-grid" id="knitGrid"></div>
+<div class="knit">
+<div class="big">🧶</div>
+<div>
+<h2>Detalles tejidos</h2>
+<p>Con compras de $150.000 o más, un tejido va por nuestra cuenta. Si no llegas al monto, puedes comprarlo por separado.</p>
+<button class="btn b3" type="button" data-cat="Tejidos">Ver tejidos</button>
+</div>
 </div>
 </section>
 
@@ -187,13 +181,13 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 <div id="items"></div>
 <div id="giftBox"></div>
 <div class="cols"><input id="nom" placeholder="Tu nombre" aria-label="Nombre"><input id="ciu" placeholder="Ciudad" aria-label="Ciudad"></div>
-
 <div class="tot"><span>Total</span><span id="total"></span></div>
 <div class="acts">
-  <a class="btn b1" id="wa" href="#" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+  <a class="btn b1" id="wa" href="#tienda" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
   <button class="btn b2" id="cp" type="button">Copiar resumen</button>
   <button class="btn b2" id="clr" type="button">Vaciar</button>
-</div> <small id="waTarget" style="display:block;margin-top:8px;color:var(--mut)"></small>
+</div>
+<small id="waTarget" style="display:block;margin-top:8px;color:var(--mut)"></small>
 <pre id="sum" hidden></pre>
 </div>
 </section>
@@ -206,12 +200,13 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 <div class="tst"><div class="st">★★★★★</div><p>Los colores son hermosos y duran todo el día. El llavero tejido fue un detallazo.</p><b>Camila R.</b></div>
 <div class="tst"><div class="st">★★★★★</div><p>Pedí varios brillos y labiales y llegaron perfectos. Súper atentos por WhatsApp.</p><b>Andrés M.</b></div>
 <div class="tst"><div class="st">★★★★★</div><p>Mi paleta de sombras es hermosa y los colores pigmentan muchísimo.</p><b>Laura P.</b></div></div></section>
-<footer><div class="fg"><div><div class="logo" style="margin-bottom:8px">Uba<span>Beauty</span></div>Maquillaje Trendy y Engol, con detalles tejidos a mano.</div>
+<footer><div class="fg"><div><div class="logo" style="margin-bottom:8px">Uba<span>Beaty</span></div>Maquillaje Trendy y Engol, con detalles tejidos a mano.</div>
 <div><h4>Explora</h4><a href="#catalogo">Catálogo</a><a href="#categorias">Categorías</a><a href="#tejidos">Tejidos</a><a href="#tienda">Carrito</a></div>
-<div><h4>Contacto</h4><a href="#tienda">Pedidos por WhatsApp</a><a href="#como">Cómo comprar</a><b>@ubabeauty</b></div></div>
-<div class="cp">© 2026 Uba Beauty. Todos los derechos reservados.</div></footer>
+<div><h4>Contacto</h4><a href="#tienda">Pedidos por WhatsApp</a><a href="#como">Cómo comprar</a><b>@ubabeaty</b></div></div>
+<div class="cp">© 2026 Uba Beaty. Todos los derechos reservados.</div></footer>
 <div class="mo" id="mo" hidden></div>
 <div class="toast" id="toast"></div>
+
 <!-- CAMBIO 2: ventanita con opciones "Ir al carrito" y "Seguir comprando" -->
 <div class="ask" id="ask" hidden>
   <div class="askb" role="dialog" aria-modal="true" aria-labelledby="askT">
@@ -227,12 +222,9 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 
 <script>
 const META=150000, WA="573132717268"; // WA: pon tu número con indicativo, ej. "573001234567"
-  const cleanWA = () => WA.replace(/\D/g, "");
- const buildWA = (t) => `https://api.whatsapp.com/send?phone=${cleanWA()}&text=${encodeURIComponent(t)}`;
-// NUEVO BUSQUEDA GENERAL: quita tildes/diéresis y reúne todo el texto buscable de cada producto
-const norm = (s) => (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
-const searchBlob = (x) => norm([x.n, x.m, x.c, x.t, x.d, ...(x.tn||[])].join(" "));
-  const P=[
+const cleanWA = () => WA.replace(/\D/g, "");
+const buildWA = (t) => `https://api.whatsapp.com/send?phone=${cleanWA()}&text=${encodeURIComponent(t)}`;
+const P=[
 {id:1,n:"Paleta de sombras Leyenda Colombiana 30 tonos",c:"Ojos",p:57000,e:"🎨",b:"#e6eedd",m:"Engol",s:["#c9a66b","#e0b8a0","#8b5a3c","#d9c8a8"]},
 {id:2,n:"Paleta de sombras Colombia Pro 42 tonos",c:"Ojos",p:67000,e:"🎨",b:"#dbe6d3",m:"Engol",s:["#e0b8a0","#b98a5e","#7a4a3a","#f1d9c0"]},
 {id:3,n:"Paleta de sombras Ferias y Fiestas 21 tonos",c:"Ojos",p:39000,e:"🎨",b:"#f5eedd",m:"Engol",s:["#e98fa8","#c9a66b","#7fb68c","#d6718d"]},
@@ -253,22 +245,19 @@ const searchBlob = (x) => norm([x.n, x.m, x.c, x.t, x.d, ...(x.tn||[])].join(" "
 {id:18,n:"Paleta de sombras Kitty",c:"Ojos",p:24900,e:"🐱",b:"#f5eedd",m:"Trendy",s:["#f3b8c4","#e0c3e8","#bfd7e8"]},
 {id:19,n:"Kit de maquillaje by Camila Ortega con paleta Uranus + bolsa de regalo",c:"Kits",p:80000,e:"🎁",b:"#e6eedd",m:"Trendy",s:["#c9a66b","#e0b8a0"]},
 {id:20,n:"Super combo navideño x3 + bolsa de regalo",c:"Kits",p:55000,e:"🎄",b:"#dbe6d3",m:"Trendy",s:["#e98fa8","#7fb68c"]},
-{id:21,n:"Llavero tejido",c:"Tejidos",p:12000,e:"🧶",b:"#f5eedd",m:"Uba Beauty",s:["#dbe6d3","#f6e1e4","#f1e4d6"],x:1,t:"Hecho a mano"},
+{id:21,n:"Llavero tejido",c:"Tejidos",p:12000,e:"🧶",b:"#f5eedd",m:"Uba Beaty",s:["#dbe6d3","#f6e1e4","#f1e4d6"],x:1,t:"Hecho a mano"},
 {id:22,n:"Accesorio tejido para el pelo",c:"Tejidos",p:15000,e:"🎀",b:"#e6eedd",m:"Uba Beaty",s:["#f6e1e4","#dbe6d3","#f1e4d6"],x:1,t:"Hecho a mano"}
 ];
-// Orden por ids de producto (el primero es el más popular). Ajústalos a tus datos reales.
 const TREND=[1,10,13,2,8,19,11,18,5,6,7,3,4,9,12,14,15,16,17,20,21,22];
 const SALES=[8,5,9,12,1,13,15,10,2,14,6,7,11,16,17,18,19,3,4,20,21,22];
-  
-}
 const cats=["Todo",...new Set(P.map(x=>x.c))];
-// CAMBIO 2B: valor por defecto "local" en vez de "acordar"
-let cat="Todo",cart={},gift="",shipMode="local";
+let cat="Todo",cart={},gift="";
 try{cart=JSON.parse(localStorage.getItem("ub_cart")||"{}");gift=localStorage.getItem("ub_gift")||""}catch(e){}
 const $=i=>document.getElementById(i);
 const money=n=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
 function save(){try{localStorage.setItem("ub_cart",JSON.stringify(cart));localStorage.setItem("ub_gift",gift)}catch(e){}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1600)}
+
 // CAMBIO 3A: muestra la ventanita con el nombre del producto agregado
 function askCart(id){
  const x=P.find(p=>p.id==id);
@@ -279,34 +268,21 @@ function askCart(id){
 $("keepBuy").onclick=()=>$("ask").hidden=true;
 $("goCart").onclick=()=>$("ask").hidden=true;
 $("ask").onclick=e=>{if(e.target.id==="ask")$("ask").hidden=true};
+
 function chips(){$("chips").innerHTML=cats.map(c=>`<button type="button" class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("")}
-// NUEVO TIPO MAQUILLAJE: renderiza los botones de tipo de maquillaje
-function quickTypes(){
- $("quickTypes").innerHTML=`<span>Tipo de maquillaje:</span>`+TYPES.map(t=>`<button type="button" class="qchip ${t.id===tipo?"on":""}" data-tipo="${t.id}">${t.label}</button>`).join("");
-}
-/ NUEVO VITRINA TEJIDOS: renderiza las tarjetas de tejidos y actualiza el mensaje según el monto de maquillaje
-function knitShowcase(){
- const items=P.filter(x=>x.c==="Tejidos"),s=sub(),ok=s>=META;
- $("knitStatus").innerHTML=ok
-  ?`🎁 ¡Ya calificas para tu tejido gratis! Puedes elegirlo en tu carrito o sumar más tejidos por separado.`
-  :`🧶 Compra individual disponible · Te faltan <b>${money(Math.max(0,META-s))}</b> en maquillaje para llevar uno gratis.`;
- $("knitGrid").innerHTML=items.map(x=>`<div class="knit-card"><div class="kpic" style="background:${x.b}" data-v="${x.id}"><img class="ci" src="img/${x.id}-1.jpg" alt="" loading="lazy" onerror="this.remove()">${x.e}</div><small>Hecho a mano · ${x.m}</small><h3 data-v="${x.id}">${x.n}</h3><div class="sw">${x.s.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="kfoot"><b>${money(x.p)}</b><button type="button" class="add" data-add="${x.id}">Agregar</button></div></div>`).join("");
+function grid(){
+ const q=$("q").value.trim().toLowerCase(),o=$("ord").value;
+ let l=P.filter(x=>(cat==="Todo"||x.c===cat)&&x.n.toLowerCase().includes(q));
+ if(o==="t")l.sort((a,b)=>TREND.indexOf(a.id)-TREND.indexOf(b.id));
+ if(o==="v")l.sort((a,b)=>SALES.indexOf(a.id)-SALES.indexOf(b.id));
+ if(o==="a")l.sort((a,b)=>a.p-b.p);if(o==="d")l.sort((a,b)=>b.p-a.p);
+ $("grid").innerHTML=l.length?l.map(x=>`<div class="card"><div class="pic" style="background:${x.b}" data-v="${x.id}"><img class="ci" src="img/${x.id}-1.jpg" alt="" loading="lazy" onerror="this.remove()">${x.t?`<span class="tag">${x.t}</span>`:""}${x.e}</div><small>${x.m?x.m+" · ":""}${x.c}</small><h3 data-v="${x.id}">${x.n}</h3><button type="button" class="vd" data-v="${x.id}">Ver detalle</button><div class="sw">${x.s.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="pr"><b>${money(x.p)}</b><button type="button" class="add" data-add="${x.id}">Agregar</button></div></div>`).join(""):`<div class="empty">No encontramos productos 🌿</div>`;
 }
 function sub(){return P.filter(x=>!x.x).reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
-  function itemsSubtotal(){return P.reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
-// CAMBIO 1: si es envío local y el maquillaje suma $150.000 o más, el envío es gratis ($0)
-function shipCost(){
- const L=lines();
- if(!L.length)return 0;
- const base=ENV[shipMode]?.cost||0;
- if(shipMode==="local"&&sub()>=META)return 0;
- return base;
-}
 function total(){return P.reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
 function lines(){return P.filter(x=>cart[x.id])}
 function draw(){
  const s=sub(),ok=s>=META,L=lines();
-  
  $("cnt").textContent=L.reduce((a,x)=>a+cart[x.id],0);
  $("bar").style.width=Math.min(100,s/META*100)+"%";
  $("promo").innerHTML=ok?`<div class="msg">🎉 ¡Lo lograste! Tu maquillaje suma ${money(s)}. Elige tu tejido gratis.</div>`:`<div class="msg">Llevas ${money(s)} en maquillaje. Te faltan <b>${money(META-s)}</b> para tu tejido gratis (o compra el tejido por separado).</div>`;
@@ -314,6 +290,9 @@ function draw(){
  $("items").innerHTML=L.length?L.map(x=>`<div class="row"><div class="e">${x.e}</div><div>${x.n}${tt(x.id)}<br><small>${money(x.p)} c/u</small></div><div class="q"><button type="button" data-m="${x.id}">−</button>${cart[x.id]}<button type="button" data-add="${x.id}">+</button></div><b class="sum">${money(x.p*cart[x.id])}</b></div>`).join(""):`<div style="color:var(--mut);padding:14px 0">Tu carrito está vacío. Agrega productos desde el catálogo 🌸</div>`;
  $("giftBox").innerHTML=ok?`<b>🎁 Tu tejido gratis:</b><div class="gift"><label><input type="radio" name="g" value="Llavero tejido" ${gift==="Llavero tejido"?"checked":""}> 🧶 Llavero</label><label><input type="radio" name="g" value="Accesorio tejido" ${gift==="Accesorio tejido"?"checked":""}> 🎀 Accesorio</label></div>`:"";
  $("total").textContent=money(total());
+ const t=summary();
+ $("wa").href=ready(t)?buildWA(t):"#tienda";
+ $("waTarget").textContent=`Destino del pedido: WhatsApp +${cleanWA()}`;
  $("sum").hidden=true;save();
 }
 function summary(){
@@ -321,15 +300,11 @@ function summary(){
  if(!L.length)return"Agrega al menos un producto a tu pedido.";
  if(sub()>=META&&!gift)return"Elige tu tejido gratis (llavero o accesorio) antes de continuar.";
  const n=$("nom").value.trim(),c=$("ciu").value.trim();
-
- const shipLabel=freeLocal?"Gratis":money(sh);
- return"Pedido Uba Beauty 🌸\n"+(n?`Nombre: ${n}\n`:"")+(c?`Ciudad: ${c}\n`:"")+"\n"+L.map(x=>`${cart[x.id]} x ${x.n}${tt(x.id)} — ${money(x.p*cart[x.id])}`).join("\n")+(gift?`\n1 x ${gift} — GRATIS`:"")+`\n\nTotal: ${money(total())}`;
+ return"Pedido Uba Beaty 🌸\n"+(n?`Nombre: ${n}\n`:"")+(c?`Ciudad: ${c}\n`:"")+"\n"+L.map(x=>`${cart[x.id]} x ${x.n}${tt(x.id)} — ${money(x.p*cart[x.id])}`).join("\n")+(gift?`\n1 x ${gift} — GRATIS`:"")+`\n\nTotal: ${money(total())}`;
 }
 function ready(t){return t.startsWith("Pedido")}
 
 const SP={"Labios":[["Acabado","Suave y cómodo"],["Presentación","Unidad individual"]],"Rostro":[["Acabado","Natural"],["Presentación","Unidad individual"]],"Ojos":[["Acabado","Pigmentado y fácil de difuminar"],["Presentación","Paleta de sombras"]],"Cejas y pestañas":[["Uso","Cejas y pestañas"],["Presentación","Unidad individual"]],"Kits":[["Incluye","Varios productos + bolsa de regalo"],["Ideal para","Regalar o empezar tu colección"]],"Tejidos":[["Material","Hilo suave"],["Elaboración","Hecho a mano"],["Medidas","Aprox. 8 cm"]]};
-// Para personalizar un producto agrega en su línea: d:"descripción", sp:[["Dato","Valor"]], tn:["Nombre tono 1","Nombre tono 2"]
-// Fotos: sube a la carpeta img/ archivos con el id del producto: 1-1.jpg, 1-2.jpg, 1-3.jpg (producto 1), 2-1.jpg, etc.
 let chosen={},cur=null;
 const tt=id=>chosen[id]?` · ${chosen[id]}`:"";
 function openP(id){
@@ -347,7 +322,7 @@ function openP(id){
 <button type="button" class="btn b1" data-add="${x.id}">Agregar al carrito</button></div></div>`;
  $("mo").hidden=false;
 }
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("mo").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("mo").hidden=true;$("ask").hidden=true}});
 document.addEventListener("click",e=>{
  const el=e.target.closest("[data-cat],[data-add],[data-m],[data-v],[data-t],[data-ph],[data-x]")||e.target,d=el.dataset;
  if(e.target.id==="mo"||el.hasAttribute("data-x")){$("mo").hidden=true;return}
@@ -355,7 +330,7 @@ document.addEventListener("click",e=>{
  if(d.t!==undefined&&cur){chosen[cur.id]=cur.tnames[d.t];draw();openP(cur.id);return}
  if(d.ph){const g=$("gi");g.style.display="";g.src=el.src;return}
  if(d.cat){cat=d.cat;chips();grid();if(e.target.classList.contains("b3"))location.hash="catalogo"}
-// CAMBIO 3B: al agregar un producto, cierra el modal de detalle (si estaba abierto) y muestra las opciones
+ // CAMBIO 3B: al agregar un producto, cierra el modal de detalle (si estaba abierto) y muestra las opciones
  if(d.add){cart[d.add]=(cart[d.add]||0)+1;draw();$("mo").hidden=true;askCart(d.add);return}
  if(d.m){cart[d.m]--;if(cart[d.m]<=0)delete cart[d.m];draw()}
 });
