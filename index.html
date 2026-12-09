@@ -291,6 +291,15 @@ function grid(){
  $("grid").innerHTML=l.length?l.map(x=>`<div class="card"><div class="pic" style="background:${x.b}" data-v="${x.id}"><img class="ci" src="img/${x.id}-1.jpg" alt="" loading="lazy" onerror="this.remove()">${x.t?`<span class="tag">${x.t}</span>`:""}${x.e}</div><small>${x.m?x.m+" · ":""}${x.c}</small><h3 data-v="${x.id}">${x.n}</h3><button type="button" class="vd" data-v="${x.id}">Ver detalle</button><div class="sw">${x.s.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="pr"><b>${money(x.p)}</b><button type="button" class="add" data-add="${x.id}">Agregar</button></div></div>`).join(""):`<div class="empty">No encontramos productos 🌿</div>`;
 }
 function sub(){return P.filter(x=>!x.x).reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
+  function itemsSubtotal(){return P.reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
+// CAMBIO 1: si es envío local y el maquillaje suma $150.000 o más, el envío es gratis ($0)
+function shipCost(){
+ const L=lines();
+ if(!L.length)return 0;
+ const base=ENV[shipMode]?.cost||0;
+ if(shipMode==="local"&&sub()>=META)return 0;
+ return base;
+}
 function total(){return P.reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
 function lines(){return P.filter(x=>cart[x.id])}
 function draw(){
