@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uba Beaty · Maquillaje virtual</title>
+<title>Uba Beauty · Tienda de Maquillaje</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -115,9 +115,15 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 .vd{background:none;border:0;color:var(--berry);font:500 .85rem Inter,sans-serif;cursor:pointer;text-decoration:underline;padding:0;align-self:flex-start}
 .pic,.card h3{cursor:pointer}
 @media(max-width:760px){.md{grid-template-columns:1fr}}
+  /* CAMBIO 1: estilos de la ventanita al agregar un producto */
+.ask{position:fixed;inset:0;background:rgba(47,58,47,.45);z-index:70;display:grid;place-items:center;padding:16px}.ask[hidden]{display:none}
+.askb{background:#fff;border:1px solid var(--line);border-radius:24px;max-width:380px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 44px rgba(47,58,47,.2)}
+.askb .ico{font-size:2.2rem;line-height:1}.askb h3{font-size:1.35rem;margin:8px 0 6px;color:var(--ink)}.askb p{margin:0 0 18px;color:var(--mut);font-size:.95rem}
+.askb .act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.askb .btn{padding:10px 20px;font-size:.88rem}
 </style>
 </head>
 <body>
+  
 <div class="top">🌸 Compras desde $150.000 COP: tejido gratis · Envíos a toda Colombia</div>
 <header>
 <div class="logo">Uba<span>Beaty</span></div>
@@ -199,6 +205,18 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 <div class="cp">© 2026 Uba Beaty. Todos los derechos reservados.</div></footer>
 <div class="mo" id="mo" hidden></div>
 <div class="toast" id="toast"></div>
+<!-- CAMBIO 2: ventanita con opciones "Ir al carrito" y "Seguir comprando" -->
+<div class="ask" id="ask" hidden>
+  <div class="askb" role="dialog" aria-modal="true" aria-labelledby="askT">
+    <div class="ico">🛍️</div>
+    <h3 id="askT">Agregado a tu carrito</h3>
+    <p id="askP">¿Qué deseas hacer ahora?</p>
+    <div class="act">
+      <a class="btn b1" id="goCart" href="#tienda">Ir al carrito</a>
+      <button class="btn b2" id="keepBuy" type="button">Seguir comprando</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const META=150000, WA="573132717268"; // WA: pon tu número con indicativo, ej. "573001234567"
@@ -238,7 +256,16 @@ const $=i=>document.getElementById(i);
 const money=n=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
 function save(){try{localStorage.setItem("ub_cart",JSON.stringify(cart));localStorage.setItem("ub_gift",gift)}catch(e){}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1600)}
-
+// CAMBIO 3A: muestra la ventanita con el nombre del producto agregado
+function askCart(id){
+ const x=P.find(p=>p.id==id);
+ $("askT").textContent="Agregado a tu carrito ✨";
+ $("askP").textContent=x?`${x.n} ya está en tu carrito.`:"Producto añadido a tu carrito.";
+ $("ask").hidden=false;
+}
+$("keepBuy").onclick=()=>$("ask").hidden=true;
+$("goCart").onclick=()=>$("ask").hidden=true;
+$("ask").onclick=e=>{if(e.target.id==="ask")$("ask").hidden=true};
 function chips(){$("chips").innerHTML=cats.map(c=>`<button type="button" class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("")}
 function grid(){
  const q=$("q").value.trim().toLowerCase(),o=$("ord").value;
@@ -299,7 +326,8 @@ document.addEventListener("click",e=>{
  if(d.t!==undefined&&cur){chosen[cur.id]=cur.tnames[d.t];draw();openP(cur.id);return}
  if(d.ph){const g=$("gi");g.style.display="";g.src=el.src;return}
  if(d.cat){cat=d.cat;chips();grid();if(e.target.classList.contains("b3"))location.hash="catalogo"}
- if(d.add){cart[d.add]=(cart[d.add]||0)+1;draw();toast("Agregado a tu carrito ✨")}
+// CAMBIO 3B: al agregar un producto, cierra el modal de detalle (si estaba abierto) y muestra las opciones
+ if(d.add){cart[d.add]=(cart[d.add]||0)+1;draw();$("mo").hidden=true;askCart(d.add);return}
  if(d.m){cart[d.m]--;if(cart[d.m]<=0)delete cart[d.m];draw()}
 });
 document.addEventListener("change",e=>{if(e.target.name==="g"){gift=e.target.value;save()}});
