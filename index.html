@@ -229,7 +229,10 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 const META=150000, WA="573132717268"; // WA: pon tu número con indicativo, ej. "573001234567"
   const cleanWA = () => WA.replace(/\D/g, "");
  const buildWA = (t) => `https://api.whatsapp.com/send?phone=${cleanWA()}&text=${encodeURIComponent(t)}`;
-const P=[
+// NUEVO BUSQUEDA GENERAL: quita tildes/diéresis y reúne todo el texto buscable de cada producto
+const norm = (s) => (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const searchBlob = (x) => norm([x.n, x.m, x.c, x.t, x.d, ...(x.tn||[])].join(" "));
+  const P=[
 {id:1,n:"Paleta de sombras Leyenda Colombiana 30 tonos",c:"Ojos",p:57000,e:"🎨",b:"#e6eedd",m:"Engol",s:["#c9a66b","#e0b8a0","#8b5a3c","#d9c8a8"]},
 {id:2,n:"Paleta de sombras Colombia Pro 42 tonos",c:"Ojos",p:67000,e:"🎨",b:"#dbe6d3",m:"Engol",s:["#e0b8a0","#b98a5e","#7a4a3a","#f1d9c0"]},
 {id:3,n:"Paleta de sombras Ferias y Fiestas 21 tonos",c:"Ojos",p:39000,e:"🎨",b:"#f5eedd",m:"Engol",s:["#e98fa8","#c9a66b","#7fb68c","#d6718d"]},
@@ -266,16 +269,18 @@ const TYPES=[
   {id:"cejas_pestanas",label:"✨ Cejas y pestañas"},
   {id:"kits",label:"🎁 Kits y combos"}
 ];
+// NUEVO BUSQUEDA GENERAL: matchType normaliza nombre y categoría sin tildes
 function matchType(x,t){
  if(!t||t==="all")return true;
- const name=x.n.toLowerCase();
- if(t==="labios")return x.c==="Labios"||name.includes("labial")||name.includes("brillo")||name.includes("bálsamo");
+ const name=norm(x.n),catN=norm(x.c);
+ if(t==="labios")return catN==="labios"||name.includes("labial")||name.includes("brillo")||name.includes("balsamo");
  if(t==="polvos")return name.includes("polvo")||name.includes("base");
  if(t==="rostro_color")return name.includes("rubor")||name.includes("contorno");
  if(t==="sombras")return name.includes("sombras")||name.includes("paleta");
- if(t==="cejas_pestanas")return x.c==="Cejas y pestañas"||name.includes("cejas")||name.includes("pestañas");
- if(t==="kits")return x.c==="Kits"||name.includes("kit")||name.includes("combo");
+ if(t==="cejas_pestanas")return catN==="cejas y pestanas"||name.includes("cejas")||name.includes("pestanas");
+ if(t==="kits")return catN==="kits"||name.includes("kit")||name.includes("combo");
  return true;
+}
 const cats=["Todo",...new Set(P.map(x=>x.c))];
 // CAMBIO 2B: valor por defecto "local" en vez de "acordar"
 let cat="Todo",cart={},gift="",shipMode="local";
@@ -299,9 +304,16 @@ function chips(){$("chips").innerHTML=cats.map(c=>`<button type="button" class="
 function quickTypes(){
  $("quickTypes").innerHTML=`<span>Tipo de maquillaje:</span>`+TYPES.map(t=>`<button type="button" class="qchip ${t.id===tipo?"on":""}" data-tipo="${t.id}">${t.label}</button>`).join("");
 }
-  function grid(){
- const q=$("q").value.trim().toLowerCase(),o=$("ord").value;
- let l=P.filter(x=>(cat==="Todo"||x.c===cat)&&x.n.toLowerCase().includes(q));
+  // NUEVO BUSQUEDA GENERAL: filtra por palabras normalizadas sin tildes sobre todos los campos del producto
+function grid(){
+ const terms=norm($("q").value).split(/\s+/).filter(Boolean),o=$("ord").value,m=norm($("marca").value);
+ let l=P.filter(x=>{
+  const blob=searchBlob(x);
+  return (norm(cat)==="todo"||norm(x.c)===norm(cat))
+   && matchType(x,tipo)
+   && (!m||norm(x.m)===m)
+   && terms.every(w=>blob.includes(w));
+ });
  if(o==="t")l.sort((a,b)=>TREND.indexOf(a.id)-TREND.indexOf(b.id));
  if(o==="v")l.sort((a,b)=>SALES.indexOf(a.id)-SALES.indexOf(b.id));
  if(o==="a")l.sort((a,b)=>a.p-b.p);if(o==="d")l.sort((a,b)=>b.p-a.p);
