@@ -269,17 +269,7 @@ const TYPES=[
   {id:"cejas_pestanas",label:"✨ Cejas y pestañas"},
   {id:"kits",label:"🎁 Kits y combos"}
 ];
-// NUEVO BUSQUEDA GENERAL: matchType normaliza nombre y categoría sin tildes
-function matchType(x,t){
- if(!t||t==="all")return true;
- const name=norm(x.n),catN=norm(x.c);
- if(t==="labios")return catN==="labios"||name.includes("labial")||name.includes("brillo")||name.includes("balsamo");
- if(t==="polvos")return name.includes("polvo")||name.includes("base");
- if(t==="rostro_color")return name.includes("rubor")||name.includes("contorno");
- if(t==="sombras")return name.includes("sombras")||name.includes("paleta");
- if(t==="cejas_pestanas")return catN==="cejas y pestanas"||name.includes("cejas")||name.includes("pestanas");
- if(t==="kits")return catN==="kits"||name.includes("kit")||name.includes("combo");
- return true;
+
 }
 const cats=["Todo",...new Set(P.map(x=>x.c))];
 // CAMBIO 2B: valor por defecto "local" en vez de "acordar"
@@ -304,22 +294,7 @@ function chips(){$("chips").innerHTML=cats.map(c=>`<button type="button" class="
 function quickTypes(){
  $("quickTypes").innerHTML=`<span>Tipo de maquillaje:</span>`+TYPES.map(t=>`<button type="button" class="qchip ${t.id===tipo?"on":""}" data-tipo="${t.id}">${t.label}</button>`).join("");
 }
-  // NUEVO BUSQUEDA GENERAL: filtra por palabras normalizadas sin tildes sobre todos los campos del producto
-function grid(){
- const terms=norm($("q").value).split(/\s+/).filter(Boolean),o=$("ord").value,m=norm($("marca").value);
- let l=P.filter(x=>{
-  const blob=searchBlob(x);
-  return (norm(cat)==="todo"||norm(x.c)===norm(cat))
-   && matchType(x,tipo)
-   && (!m||norm(x.m)===m)
-   && terms.every(w=>blob.includes(w));
- });
- if(o==="t")l.sort((a,b)=>TREND.indexOf(a.id)-TREND.indexOf(b.id));
- if(o==="v")l.sort((a,b)=>SALES.indexOf(a.id)-SALES.indexOf(b.id));
- if(o==="a")l.sort((a,b)=>a.p-b.p);if(o==="d")l.sort((a,b)=>b.p-a.p);
- $("grid").innerHTML=l.length?l.map(x=>`<div class="card"><div class="pic" style="background:${x.b}" data-v="${x.id}"><img class="ci" src="img/${x.id}-1.jpg" alt="" loading="lazy" onerror="this.remove()">${x.t?`<span class="tag">${x.t}</span>`:""}${x.e}</div><small>${x.m?x.m+" · ":""}${x.c}</small><h3 data-v="${x.id}">${x.n}</h3><button type="button" class="vd" data-v="${x.id}">Ver detalle</button><div class="sw">${x.s.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="pr"><b>${money(x.p)}</b><button type="button" class="add" data-add="${x.id}">Agregar</button></div></div>`).join(""):`<div class="empty">No encontramos productos 🌿</div>`;
-}
-  // NUEVO VITRINA TEJIDOS: renderiza las tarjetas de tejidos y actualiza el mensaje según el monto de maquillaje
+/ NUEVO VITRINA TEJIDOS: renderiza las tarjetas de tejidos y actualiza el mensaje según el monto de maquillaje
 function knitShowcase(){
  const items=P.filter(x=>x.c==="Tejidos"),s=sub(),ok=s>=META;
  $("knitStatus").innerHTML=ok
