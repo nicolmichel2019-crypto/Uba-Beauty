@@ -1,1014 +1,274 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uba Beuty | Trendy, Engol & Detalles Tejidos</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Playfair Display para toques editoriales -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-          },
-          colors: {
-            cream: '#FDF9F6',
-            peach: {
-              50: '#FFF5F0',
-              100: '#FFE8DC',
-              200: '#FFD0B8',
-              300: '#FFB088',
-              400: '#F48C5F',
-              500: '#E56B3D',
-            },
-            sage: {
-              50: '#F4F7F4',
-              100: '#E4ECE4',
-              200: '#C8D8C8',
-              500: '#6D8B74',
-              700: '#4A6350',
-              800: '#354839',
-            }
-          }
-        }
-      }
-    }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uba Beaty · Maquillaje virtual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f0;--blush:#e6eedd;--champ:#f5eedd;--mauve:#dbe6d3;--berry:#56704f;--berry2:#7f9a7a;--gold:#b98a5e;--ink:#2f3a2f;--mut:#76806f;--line:#e4e6d8;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;line-height:1.6;background:linear-gradient(180deg,#fff 0,var(--bg) 420px,var(--bg) 100%)}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;margin:0}
+.top{background:var(--berry);color:#fff;text-align:center;padding:8px 12px;font-size:.85rem;letter-spacing:.06em}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px 5vw}
+.logo{font:700 1.8rem "Bodoni Moda",serif;color:var(--berry);letter-spacing:.02em}.logo span{color:var(--gold);margin-left:.12em}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;letter-spacing:.04em}nav a:hover{color:var(--berry)}
+.cartbtn{background:var(--berry);color:#fff!important;padding:9px 20px;border-radius:99px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;max-width:1150px;margin:28px auto 8px;padding:60px 5vw;background:linear-gradient(135deg,var(--blush),var(--champ));border-radius:32px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.1}
+.hero h1 em{color:var(--berry)}
+.hero p{font-size:1.1rem;color:var(--mut);max-width:480px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:2px solid transparent;border-radius:99px;padding:12px 28px;font:600 .95rem Inter,sans-serif;letter-spacing:.06em;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(86,112,79,.2)}
+.b1{background:var(--berry);color:#fff}.b2{background:transparent;color:var(--berry);border-color:var(--berry)}.b3{background:var(--gold);color:#fff}
+.art{position:relative;height:340px}
+.blob{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:3rem;border:6px solid #fff;box-shadow:0 14px 30px rgba(86,112,79,.14);animation:fl 5s ease-in-out infinite}
+.blob:nth-child(1){width:210px;height:210px;background:#cfdcc6;left:10%;top:6%}
+.blob:nth-child(2){width:150px;height:150px;background:var(--mauve);right:6%;top:36%;animation-delay:1s}
+.blob:nth-child(3){width:120px;height:120px;background:#efe0c8;left:34%;bottom:0;animation-delay:2s}
+@keyframes fl{50%{transform:translateY(-12px)}}
+section{max-width:1150px;margin:auto;padding:50px 5vw}
+.head{text-align:center;margin-bottom:28px}.head h2{font-size:2.2rem}
+.head h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin:12px auto 0;border-radius:3px}
+.head p{color:var(--mut);margin:8px 0 0}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.perk{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r);padding:24px;text-align:center}
+.perk .i{font-size:2.2rem}.perk h3{font-size:1.15rem;margin:8px 0 6px}.perk p{margin:0;color:var(--mut);font-size:.95rem}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:7px 18px;cursor:pointer;font:500 .9rem Inter,sans-serif;letter-spacing:.03em}
+.chip:hover{border-color:var(--berry)}
+.chip.on{background:var(--berry);border-color:var(--berry);color:#fff}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 14px;outline:none}
+input:focus,select:focus{border-color:var(--berry)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(86,112,79,.12)}
+.pic{height:150px;border-radius:14px;display:grid;place-items:center;font-size:3.2rem;position:relative}
+.tag{position:absolute;top:10px;left:10px;background:var(--berry);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.05em;padding:3px 11px;border-radius:99px}
+.card small{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.card h3{font-size:1.05rem;font-family:Inter,sans-serif;font-weight:500}
+.sw{display:flex;gap:6px}.sw i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.pr b{font-size:1.1rem;color:var(--berry);font-weight:600}
+.add{background:var(--berry);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:500 .88rem Inter,sans-serif;letter-spacing:.04em;cursor:pointer}
+.add:hover{background:var(--berry2)}
+.empty{text-align:center;color:var(--mut);grid-column:1/-1;padding:30px}
+.knit{background:linear-gradient(120deg,var(--berry),var(--berry2));color:#fff;border-radius:28px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:34px}
+.knit .big{font-size:4.5rem}.knit h2{font-size:1.9rem}.knit p{margin:8px 0 16px;opacity:.92}
+.knit .btn{background:#fff;color:var(--berry)}
+#tienda .box{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 16px 40px rgba(86,112,79,.08)}
+.bar{height:10px;background:var(--champ);border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--berry2),var(--gold));border-radius:99px;transition:width .4s}
+.msg{background:var(--blush);border-left:4px solid var(--berry);border-radius:12px;padding:12px 16px;font-weight:500}
+.row{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .e{font-size:1.8rem}.row small{color:var(--mut)}
+.q{display:flex;gap:10px;align-items:center}.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);font-size:1rem}
+.gift{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.gift label{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 16px;cursor:pointer;font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.cols input{width:100%}
+.tot{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:600;margin:20px 0 8px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+pre{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--gold);border-radius:12px;padding:14px;margin-top:14px;overflow-x:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:99px;font-weight:500;transition:transform .3s;z-index:50}
+.toast.on{transform:translate(-50%,0)}
+footer{background:var(--ink);text-align:center;padding:40px 5vw;color:#d2d8c8;margin-top:40px}
+footer .logo{color:#fff}footer b{color:var(--gold)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;margin:16px 4vw 8px}.hero p{margin:auto}.cta{justify-content:center}.art{height:250px}nav a:not(.cartbtn){display:none}.knit{grid-template-columns:1fr;text-align:center}.row{grid-template-columns:auto 1fr auto}.row .sum{grid-column:2/4}.cols{grid-template-columns:1fr}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.hero{position:relative;overflow:hidden}.hero::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:2px dashed rgba(86,112,79,.28);right:-100px;top:-100px}.hero::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(185,138,94,.14);left:-60px;bottom:-60px}
+.mq{overflow:hidden;background:var(--berry);color:#fff;padding:11px 0;margin-top:26px}
+.mq div{display:flex;gap:54px;width:max-content;animation:mq 30s linear infinite;white-space:nowrap;font-size:.9rem;letter-spacing:.08em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 10px;border-radius:22px;background:var(--blush);color:var(--ink);text-decoration:none;font-weight:500;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.tile:nth-child(even){background:var(--champ)}.tile span{font-size:2.2rem}
+.tile:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(86,112,79,.16);border-color:var(--berry)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 22px 22px;text-align:center}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:700 1.1rem "Bodoni Moda",serif;box-shadow:0 0 0 5px var(--bg)}
+.step h3{font-size:1.1rem;margin-bottom:6px}.step p{margin:0;color:var(--mut);font-size:.95rem}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.tst{background:linear-gradient(160deg,#fff,var(--blush));border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.tst .st{color:var(--gold);letter-spacing:3px}.tst p{margin:8px 0 14px;font-style:italic}.tst b{color:var(--berry)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;max-width:1100px;margin:auto;text-align:left}
+.fg a{color:#d2d8c8;text-decoration:none;display:block;margin:5px 0}.fg a:hover{color:#fff}
+.fg h4{color:#fff;margin:0 0 10px;font:600 1.1rem "Bodoni Moda",serif}
+.cp{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding-top:16px;font-size:.85rem}
+@media(max-width:760px){.fg{grid-template-columns:1fr;text-align:center}}
+</style>
 </head>
-<body class="bg-cream text-stone-800 antialiased selection:bg-peach-200 selection:text-stone-900">
-
-  <!-- Barra superior de prueba de nombres (Para probar con Juan Esteban) -->
-  <div class="bg-sage-800 text-cream text-xs sm:text-sm py-2.5 px-4 border-b border-sage-700">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-      <div class="flex items-center gap-2 text-center sm:text-left">
-        <span class="inline-block w-2 h-2 rounded-full bg-peach-300 animate-pulse"></span>
-       
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-1.5">
-        <select id="brandPresetSelect" onchange="changeBrandName(this.value)" class="bg-sage-700 text-cream border border-sage-500 rounded-lg px-2.5 py-1 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-peach-300 cursor-pointer">
-          <option value="Uba Glow">Uba Glow (Flor en muisca)</option>
-          <option value="Aluna Glow">Aluna Glow (Origen / Sierra)</option>
-          <option value="Inti Glow">Inti Glow (Sol)</option>
-          <option value="Qori">Qori (Oro / Luz)</option>
-          <option value="Zue">Zue (Sol en muisca)</option>
-          <option value="Namtrik">Namtrik (Lengua Misak)</option>
-          <option value="Kuntur">Kuntur (Cóndor)</option>
-          <option value="Minga Beauty">Minga Beauty (Equipo / Unión)</option>
-          <option value="Miski Glow">Miski Glow (Dulce brillo)</option>
-          <option value="Tu Tienda Beauty">Tu Tienda Beauty (Genérico)</option>
-        </select>
-        <button onclick="promptCustomName()" class="bg-peach-400 hover:bg-peach-500 text-white px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer">
-          Escribir otro
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Navegación Principal -->
-  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-peach-100 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
-        
-        <!-- Logo y Nombre de la Marca -->
-        <a href="#" class="flex items-center gap-2.5 group shrink-0">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-peach-200 via-peach-100 to-sage-100 border border-peach-300 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-            <!-- Icono floral / tulipán minimalista SVG -->
-            <svg class="w-6 h-6 text-peach-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22v-9" />
-              <path d="M12 13c-3.5 0-6-2.5-6-6 0-2 1-3.5 2-4.5 1 1 2 2.5 2 4.5" />
-              <path d="M12 13c3.5 0 6-2.5 6-6 0-2-1-3.5-2-4.5-1 1-2 2.5-2 4.5" />
-              <path d="M12 13c-1.5 0-2.5-2-2.5-4.5S11 4 12 3c1 1 2.5 3 2.5 5.5S13.5 13 12 13z" />
-              <path d="M12 18c-2 0-4-1-4-3" />
-              <path d="M12 16c2 0 4-1 4-3" />
-            </svg>
-          </div>
-          <div>
-            <span id="brandTitleHeader" class="font-serif text-xl sm:text-2xl font-bold text-stone-800 tracking-tight block leading-none">Uba Glow</span>
-            <span class="text-[11px] text-sage-700 font-medium tracking-wide">Maquillaje & Detalles Tejidos</span>
-          </div>
-        </a>
-
-        <!-- Buscador Desktop -->
-        <div class="hidden md:flex flex-1 max-w-md mx-4">
-          <div class="relative w-full">
-            <input 
-              type="text" 
-              id="searchInput" 
-              oninput="filterProducts()" 
-              placeholder="Buscar rubor, pestañina, Trendy, Engol..." 
-              class="w-full pl-10 pr-4 py-2 rounded-2xl bg-white border border-peach-200 text-sm focus:outline-none focus:ring-2 focus:ring-peach-300 focus:border-peach-400 transition"
-            />
-            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
-        </div>
-
-        <!-- Acciones Derecha: Catálogo + Carrito -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <a href="#regalo-tejido" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-sage-800 bg-sage-100 hover:bg-sage-200 px-3 py-2 rounded-xl transition">
-            <span>🧶 Tu regalo tejido</span>
-          </a>
-
-          <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-peach-400 hover:bg-peach-500 text-white font-medium px-3.5 sm:px-4 py-2.5 rounded-2xl shadow-sm hover:shadow transition cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-            </svg>
-            <span class="hidden sm:inline text-sm">Mi Pedido</span>
-            <span id="cartCountBadge" class="bg-white text-peach-500 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Buscador Móvil -->
-      <div class="md:hidden pb-3">
-        <div class="relative w-full">
-          <input 
-            type="text" 
-            id="searchInputMobile" 
-            oninput="syncSearch(this.value)" 
-            placeholder="Buscar maquillaje Trendy, Engol..." 
-            class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-peach-200 text-sm focus:outline-none focus:ring-2 focus:ring-peach-300"
-          />
-          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Banner Principal (Hero) -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-peach-50 via-cream to-sage-50 border-b border-peach-100">
-    <!-- Decoración orgánica sutil -->
-    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-peach-200/30 blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sage-200/40 blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Texto Principal -->
-        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-peach-200 shadow-xs text-xs sm:text-sm font-medium text-peach-500">
-            <span>✨ 100% Original Trendy & Engol</span>
-            <span class="text-stone-300">•</span>
-            <span class="text-sage-700">Envíos a toda Colombia</span>
-          </div>
-
-          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-bold text-stone-800 leading-tight">
-            Tu maquillaje favorito, con un <span class="text-peach-500 italic">detalle tejido</span> hecho con amor.
-          </h1>
-
-          <p class="text-stone-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            En <strong class="brand-name-inline text-stone-800">Uba Glow</strong> encuentras los infaltables de <strong>Trendy</strong> y <strong>Engol</strong> al mejor precio, y en <strong>cada pedido llevas GRATIS un llaverito tejido a mano</strong> por nosotros.
-          </p>
-
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
-            <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-peach-400 hover:bg-peach-500 text-white font-semibold px-7 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition">
-              <span>Explorar Catálogo</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
-            <a href="#regalo-tejido" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-sage-50 text-sage-800 border border-sage-200 font-medium px-6 py-3.5 rounded-2xl transition">
-              <span>🧶 Elegir mi llavero gratis</span>
-            </a>
-          </div>
-
-          <!-- Sellos de confianza -->
-          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0 text-xs text-stone-600">
-            <div class="bg-white/70 rounded-xl p-2.5 border border-peach-100 text-center">
-              <span class="block font-bold text-stone-800 text-sm">🧶 Gratis</span>
-              Llavero tejido en cada compra
-            </div>
-            <div class="bg-white/70 rounded-xl p-2.5 border border-peach-100 text-center">
-              <span class="block font-bold text-stone-800 text-sm">💖 Original</span>
-              Directo de marca colombiana
-            </div>
-            <div class="bg-white/70 rounded-xl p-2.5 border border-peach-100 text-center">
-              <span class="block font-bold text-stone-800 text-sm">📲 Fácil</span>
-              Pides directo por WhatsApp
-            </div>
-          </div>
-        </div>
-
-        <!-- Tarjeta Visual Destacada del Combo Maquillaje + Llavero -->
-        <div class="lg:col-span-5">
-          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-peach-200 shadow-xl relative">
-            <div class="absolute -top-3.5 right-6 bg-sage-700 text-white text-xs font-semibold px-3.5 py-1 rounded-full shadow">
-              Regalo incluido en tu caja 🎁
-            </div>
-
-            <div class="bg-gradient-to-br from-peach-100/70 via-cream to-sage-100/70 rounded-2xl p-6 text-center border border-peach-100">
-              <div class="text-5xl mb-3 select-none" id="heroGiftEmoji">🍓</div>
-              <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold mb-1">Detalle Artesanal</p>
-              <h3 class="font-serif text-xl font-bold text-stone-800" id="heroGiftTitle">Llaverito Fresita Tejida</h3>
-              <p class="text-sm text-stone-600 mt-2">
-                Tejido punto a punto a mano. Elige tu diseño favorito y lo incluimos sin costo al empacar tu maquillaje.
-              </p>
-
-              <!-- Selector rápido en el Hero -->
-              <div class="mt-5 pt-4 border-t border-peach-200/60">
-                <p class="text-xs font-medium text-stone-500 mb-2.5">Toca para previsualizar tu regalo:</p>
-                <div class="grid grid-cols-4 gap-2" id="heroGiftSelector">
-                  <button onclick="selectGift('Fresita Tejida', '🍓')" class="gift-pill active flex flex-col items-center p-2 rounded-xl bg-white border-2 border-peach-400 shadow-xs transition cursor-pointer">
-                    <span class="text-xl">🍓</span>
-                    <span class="text-[11px] font-medium text-stone-700 mt-1">Fresita</span>
-                  </button>
-                  <button onclick="selectGift('Flor Silvestre', '🌸')" class="gift-pill flex flex-col items-center p-2 rounded-xl bg-white/70 border border-peach-200 hover:bg-white transition cursor-pointer">
-                    <span class="text-xl">🌸</span>
-                    <span class="text-[11px] font-medium text-stone-700 mt-1">Florecita</span>
-                  </button>
-                  <button onclick="selectGift('Corazón Durazno', '🧡')" class="gift-pill flex flex-col items-center p-2 rounded-xl bg-white/70 border border-peach-200 hover:bg-white transition cursor-pointer">
-                    <span class="text-xl">🧡</span>
-                    <span class="text-[11px] font-medium text-stone-700 mt-1">Corazón</span>
-                  </button>
-                  <button onclick="selectGift('Mini Pulpito', '🐙')" class="gift-pill flex flex-col items-center p-2 rounded-xl bg-white/70 border border-peach-200 hover:bg-white transition cursor-pointer">
-                    <span class="text-xl">🐙</span>
-                    <span class="text-[11px] font-medium text-stone-700 mt-1">Pulpito</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Sección de Catálogo Interactivo -->
-  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    
-    <!-- Encabezado de Sección + Filtros -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-      <div>
-        <span class="text-xs font-semibold uppercase tracking-wider text-peach-500">Catálogo Inicial</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-800 mt-1">Nuestros Favoritos de Trendy & Engol</h2>
-        <p class="text-sm text-stone-600 mt-1">Precios al público en pesos colombianos (COP). Agrega lo que quieras para probar el carrito.</p>
-      </div>
-
-      <!-- Botones de Filtro -->
-      <div class="flex flex-wrap gap-2" id="categoryFilters">
-        <button onclick="setCategory('Todo')" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-stone-800 text-white transition cursor-pointer">Todo</button>
-        <button onclick="setCategory('Trendy')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-700 border border-peach-200 hover:bg-peach-50 transition cursor-pointer">Trendy</button>
-        <button onclick="setCategory('Engol')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-700 border border-peach-200 hover:bg-peach-50 transition cursor-pointer">Engol</button>
-        <button onclick="setCategory('Rostro')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-700 border border-peach-200 hover:bg-peach-50 transition cursor-pointer">Rostro</button>
-        <button onclick="setCategory('Labios')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-700 border border-peach-200 hover:bg-peach-50 transition cursor-pointer">Labios</button>
-        <button onclick="setCategory('Ojos')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-700 border border-peach-200 hover:bg-peach-50 transition cursor-pointer">Ojos</button>
-        <button onclick="setCategory('Combos')" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-700 border border-peach-200 hover:bg-peach-50 transition cursor-pointer">Combos & Brochas</button>
-      </div>
-    </div>
-
-    <!-- Grid de Productos -->
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      <!-- Renderizado dinámico con JS -->
-    </div>
-
-    <!-- Mensaje si no hay resultados -->
-    <div id="emptySearchState" class="hidden text-center py-12 bg-white rounded-3xl border border-peach-100">
-      <p class="text-3xl mb-2">🔍</p>
-      <p class="font-medium text-stone-800">No encontramos productos con ese nombre</p>
-      <p class="text-sm text-stone-500 mt-1">Intenta buscar por "rubor", "polvo", "Trendy" o "Engol".</p>
-      <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-peach-100 text-peach-500 rounded-xl text-sm font-medium hover:bg-peach-200 transition cursor-pointer">
-        Ver todo el catálogo
-      </button>
-    </div>
-  </main>
-
-  <!-- Sección Destacada del Regalo Tejido -->
-  <section id="regalo-tejido" class="bg-sage-50 border-y border-sage-200/70 py-14 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-10">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-white text-sage-700 border border-sage-200 text-xs font-semibold mb-3">
-          Nuestro toque especial hecho a mano 🧶
-        </span>
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-stone-800">
-          ¿Qué llaverito quieres recibir con tu pedido?
-        </h2>
-        <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
-          Sabemos que el maquillaje es un regalo para ti misma. Por eso, cada caja que armamos lleva un <strong>llaverito tejido a crochet 100% a mano</strong> por nosotros, sin costo adicional.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="giftCardsGrid">
-        <!-- Tarjetas de llaveros renderizadas por JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Pie de Página (Footer) -->
-  <footer class="bg-white border-t border-peach-100 text-stone-600">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <!-- Columna 1: Marca -->
-        <div>
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-xl">🌷</span>
-            <span id="brandTitleFooter" class="font-serif text-xl font-bold text-stone-800">Uba Glow</span>
-          </div>
-          <p class="text-sm text-stone-500 leading-relaxed">
-            Tienda colombiana de maquillaje 100% original (Trendy, Engol y más), empacada con amor y acompañada siempre de un detalle tejido a mano.
-          </p>
-        </div>
-
-        <!-- Columna 2: Envíos y Pagos -->
-        <div>
-          <h4 class="font-semibold text-stone-800 text-sm uppercase tracking-wider mb-3">Envíos y Pagos en Colombia</h4>
-          <ul class="space-y-2 text-sm text-stone-600">
-            <li>🚚 Envíos nacionales seguros (Inter Rapidísimo / Coordinadora).</li>
-            <li>📍 Entregas locales coordinadas por WhatsApp.</li>
-            <li>💳 Pagos fáciles por <strong>Nequi</strong>, <strong>Daviplata</strong> y transferencia Bancolombia.</li>
-          </ul>
-        </div>
-
-        <!-- Columna 3: Contacto Directo -->
-        <div>
-          <h4 class="font-semibold text-stone-800 text-sm uppercase tracking-wider mb-3">¿Tienes dudas sobre un tono?</h4>
-          <p class="text-sm text-stone-500 mb-4">
-            Escríbenos y te asesoramos según tu tipo y tono de piel antes de pedir.
-          </p>
-          <button onclick="toggleCart(true)" class="inline-flex items-center gap-2 bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition cursor-pointer">
-            <span>📲 Ver mi pedido / WhatsApp</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="border-t border-stone-100 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-2">
-        <p>© 2026 <span class="brand-name-inline">Uba Glow</span> • Prototipo de muestra para tienda online.</p>
-        <p>Hecho con cariño en Colombia 🇨🇴</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Backdrop del Carrito -->
-  <div id="cartBackdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-stone-900/40 backdrop-blur-xs z-40 hidden transition-opacity"></div>
-
-  <!-- Carrito Lateral (Drawer) -->
-  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-peach-200">
-    
-    <!-- Header del Carrito -->
-    <div class="p-5 bg-white border-b border-peach-100 flex items-center justify-between">
-      <div>
-        <h3 class="font-serif text-xl font-bold text-stone-800">Tu Pedido</h3>
-        <p class="text-xs text-stone-500">Incluye llaverito tejido gratis 🧶</p>
-      </div>
-      <button onclick="toggleCart(false)" class="p-2 rounded-xl hover:bg-stone-100 text-stone-500 transition cursor-pointer" aria-label="Cerrar carrito">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Contenido Desplazable del Carrito -->
-    <div class="flex-1 overflow-y-auto p-5 space-y-5">
-      
-      <!-- Regalo tejido seleccionado -->
-      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3.5">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-sage-800 uppercase tracking-wide">🎁 Regalo incluido ($0)</span>
-          <span class="text-[11px] bg-sage-200 text-sage-800 px-2 py-0.5 rounded-full font-medium">Hecho a mano</span>
-        </div>
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span id="cartGiftEmoji" class="text-2xl">🍓</span>
-            <div>
-              <p id="cartGiftName" class="text-sm font-semibold text-stone-800">Fresita Tejida</p>
-              <p class="text-xs text-stone-500">Llaverito artesanal de regalo</p>
-            </div>
-          </div>
-          <select id="cartGiftSelect" onchange="selectGiftFromSelect(this.value)" class="text-xs bg-white border border-sage-200 rounded-xl px-2.5 py-1.5 text-stone-700 font-medium focus:outline-none">
-            <option value="Fresita Tejida|🍓">🍓 Fresita</option>
-            <option value="Flor Silvestre|🌸">🌸 Florecita</option>
-            <option value="Corazón Durazno|🧡">🧡 Corazón</option>
-            <option value="Mini Pulpito|🐙">🐙 Pulpito</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Lista de productos agregados -->
-      <div id="cartItemsContainer" class="space-y-3">
-        <!-- Renderizado por JS -->
-      </div>
-
-      <!-- Formulario de datos para WhatsApp -->
-      <div id="checkoutFormSection" class="hidden bg-white border border-peach-200 rounded-2xl p-4 space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-stone-700">Datos para armar tu pedido</h4>
-        
-        <div>
-          <label class="block text-xs font-medium text-stone-600 mb-1">Tu nombre</label>
-          <input type="text" id="customerName" oninput="updateWhatsAppPreview()" placeholder="Ej. Camila Gómez" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-peach-300" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-medium text-stone-600 mb-1">Ciudad / Municipio</label>
-            <input type="text" id="customerCity" oninput="updateWhatsAppPreview()" placeholder="Ej. Bogotá / Facatativá" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-peach-300" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-stone-600 mb-1">Medio de pago</label>
-            <select id="paymentMethod" onchange="updateWhatsAppPreview()" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-peach-300">
-              <option value="Nequi">Nequi</option>
-              <option value="Daviplata">Daviplata</option>
-              <option value="Transferencia Bancolombia">Bancolombia</option>
-              <option value="Contraentrega (según zona)">Contraentrega</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Vista previa del mensaje de WhatsApp -->
-        <div class="pt-2">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] font-semibold text-sage-700">Vista previa mensaje WhatsApp:</span>
-            <button onclick="copyWhatsAppMessage()" class="text-[11px] text-peach-500 hover:underline font-medium cursor-pointer">Copiar texto</button>
-          </div>
-          <pre id="whatsappPreviewBox" class="bg-sage-50 border border-sage-200 rounded-xl p-3 text-[11px] text-stone-700 whitespace-pre-wrap font-sans leading-relaxed max-h-40 overflow-y-auto"></pre>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Footer del Carrito -->
-    <div class="p-5 bg-white border-t border-peach-100 space-y-3">
-      <div class="flex items-center justify-between text-sm">
-        <span class="text-stone-600">Subtotal productos:</span>
-        <span id="cartSubtotal" class="font-bold text-lg text-stone-800">$0 COP</span>
-      </div>
-      <p class="text-[11px] text-stone-400">* El valor del domicilio o envío nacional se confirma por WhatsApp según tu ciudad.</p>
-      
-      <button id="sendWhatsAppBtn" onclick="simulateWhatsAppSend()" disabled class="w-full py-3.5 px-4 rounded-2xl font-semibold text-sm text-white bg-sage-700 hover:bg-sage-800 disabled:bg-stone-300 disabled:cursor-not-allowed shadow transition flex items-center justify-center gap-2 cursor-pointer">
-        <span>📲 Simular envío por WhatsApp Business</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- Modal / Toast de Notificación (Sin alert()) -->
-  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-800 text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
-    <span id="toastIcon">✨</span>
-    <span id="toastMessage">Producto agregado</span>
-  </div>
-
-  <!-- Modal para escribir nombre personalizado -->
-  <div id="customNameModal" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-peach-200 shadow-xl">
-      <h3 class="font-serif text-xl font-bold text-stone-800">Prueba otro nombre</h3>
-      <p class="text-xs text-stone-500 mt-1">Escribe el nombre que quieran probar con Juan Esteban para verlo en toda la página:</p>
-      <input type="text" id="customBrandInput" placeholder="Ej. Zue & Uba" class="w-full mt-4 px-3.5 py-2.5 rounded-xl border border-peach-200 text-sm focus:outline-none focus:ring-2 focus:ring-peach-300" />
-      <div class="flex justify-end gap-2 mt-5">
-        <button onclick="closeCustomNameModal()" class="px-4 py-2 rounded-xl text-xs font-medium text-stone-600 hover:bg-stone-100 cursor-pointer">Cancelar</button>
-        <button onclick="applyCustomBrandName()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-peach-400 hover:bg-peach-500 text-white cursor-pointer">Aplicar nombre</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Catálogo realista con productos de alta rotación de Trendy y Engol en COP
-    const products = [
-      {
-        id: 1,
-        name: "Rubor Líquido Safari Blush",
-        brand: "Trendy",
-        category: "Rostro",
-        price: 25000,
-        description: "Alta pigmentación, acabado natural y difuminado súper fácil para mejillas radiantes.",
-        tones: ["Tono 01 Durazno", "Tono 02 Rosa Pétalo", "Tono 03 Terracota"],
-        badge: "Top Ventas",
-        icon: "🍑",
-        bgGradient: "from-peach-100 to-peach-50"
-      },
-      {
-        id: 2,
-        name: "Corrector Super Concealer",
-        brand: "Trendy",
-        category: "Rostro",
-        price: 15000,
-        description: "Cobertura media-alta con efecto hidratante que no cuartea la zona de la ojera.",
-        tones: ["Tono 01 Claro", "Tono 02 Medio", "Tono 03 Canela"],
-        badge: "Infaltable",
-        icon: "✨",
-        bgGradient: "from-amber-50 to-cream"
-      },
-      {
-        id: 3,
-        name: "Kit x3 Brillos Bloom To Shine",
-        brand: "Trendy",
-        category: "Labios",
-        price: 10000,
-        description: "Trío de glosses hidratantes con destellos sutiles y aroma dulce delicioso.",
-        tones: ["Set Único (3 tonos)"],
-        badge: "Súper Precio",
-        icon: "💄",
-        bgGradient: "from-pink-100/70 to-peach-50"
-      },
-      {
-        id: 4,
-        name: "Sombra Hollywood x12 Tonos",
-        brand: "Trendy",
-        category: "Ojos",
-        price: 15000,
-        description: "Paleta compacta con tonos cálidos mate y satinados ideales para uso diario.",
-        tones: ["Tonos Cálidos"],
-        badge: "Compacta",
-        icon: "🎨",
-        bgGradient: "from-orange-100/70 to-amber-50"
-      },
-      {
-        id: 5,
-        name: "Polvo Compacto Matificante",
-        brand: "Engol",
-        category: "Rostro",
-        price: 10500,
-        description: "Textura ultrafina con pomo incluido para sellar el maquillaje sin acartonar.",
-        tones: ["Tono 01 Natural", "Tono 02 Beige", "Tono 03 Trigueño"],
-        badge: "Diario",
-        icon: " compact",
-        emoji: "🪞",
-        bgGradient: "from-stone-100 to-peach-50"
-      },
-      {
-        id: 6,
-        name: "Pestañina Wild 6D Efecto Volumen",
-        brand: "Engol",
-        category: "Ojos",
-        price: 24900,
-        description: "Alarga, define y da volumen intenso desde la primera capa sin dejar grumos.",
-        tones: ["Negro Intenso"],
-        badge: "Favorita",
-        emoji: "👁️",
-        bgGradient: "from-sage-100/80 to-cream"
-      },
-      {
-        id: 7,
-        name: "Betún para Cejas Alta Fijación",
-        brand: "Engol",
-        category: "Ojos",
-        price: 12000,
-        description: "Fórmula cremosa de larga duración resistente al agua para cejas definidas.",
-        tones: ["Café Claro", "Café Medio", "Café Oscuro"],
-        badge: "Larga Duración",
-        emoji: "🖌️",
-        bgGradient: "from-amber-100/60 to-stone-50"
-      },
-      {
-        id: 8,
-        name: "Paleta Bogotá x25 Tonos",
-        brand: "Engol",
-        category: "Ojos",
-        price: 39000,
-        description: "Estuche completo con sombras mate, satinadas, rubores e iluminadores.",
-        tones: ["Edición Bogotá"],
-        badge: "Completa",
-        emoji: "🦋",
-        bgGradient: "from-peach-100 to-sage-50"
-      },
-      {
-        id: 9,
-        name: "Set de Brochas x13 Unidades",
-        brand: "Engol",
-        category: "Combos",
-        price: 50000,
-        description: "Kit completo de cerdas suaves para rostro y ojos en estuche práctico.",
-        tones: ["Durazno / Crema"],
-        badge: "Ideal Regalo",
-        emoji: "🪄",
-        bgGradient: "from-sage-100 to-peach-50"
-      },
-      {
-        id: 10,
-        name: "Combo Diario Glow + Llavero",
-        brand: "Trendy",
-        category: "Combos",
-        price: 48000,
-        description: "Incluye Rubor Safari + Corrector + Kit Brillos Bloom + tu llavero tejido gratis.",
-        tones: ["Tono Claro", "Tono Medio"],
-        badge: "Ahorro",
-        emoji: "🌷",
-        bgGradient: "from-peach-200/60 to-sage-100/60"
-      }
-    ];
-
-    // Opciones de llaveros tejidos de regalo
-    const giftOptions = [
-      {
-        name: "Fresita Tejida",
-        emoji: "🍓",
-        desc: "Tejida en hilo suave rojo y verde hoja. Tierna y perfecta para las llaves o el bolso."
-      },
-      {
-        name: "Flor Silvestre",
-        emoji: "🌸",
-        desc: "Inspirada en las flores de montaña, en tonos pastel con centro cálido."
-      },
-      {
-        name: "Corazón Durazno",
-        emoji: "🧡",
-        desc: "Acolchadito y ligero, en nuestro tono durazno favorito."
-      },
-      {
-        name: "Mini Pulpito",
-        emoji: "🐙",
-        desc: "Simpático y esponjoso, uno de los detalles más pedidos para cosmetiqueros."
-      }
-    ];
-
-    // Estado de la aplicación
-    let state = {
-      brandName: "Uba Glow",
-      selectedCategory: "Todo",
-      searchQuery: "",
-      cart: [],
-      selectedGift: { name: "Fresita Tejida", emoji: "🍓" },
-      selectedTones: {} // guarda el tono elegido por cada producto
-    };
-
-    // Inicializar tonos por defecto
-    products.forEach(p => {
-      state.selectedTones[p.id] = p.tones[0];
-    });
-
-    // Formatear dinero en Pesos Colombianos
-    function formatCOP(value) {
-      return new Intl.NumberFormat('es-CO', {
-        style: 'currency',
-        currency: 'COP',
-        maximumFractionDigits: 0
-      }).format(value);
-    }
-
-    // Cambiar nombre de la tienda en tiempo real
-    function changeBrandName(newName) {
-      if (!newName || !newName.trim()) return;
-      state.brandName = newName.trim();
-      document.getElementById('brandTitleHeader').textContent = state.brandName;
-      document.getElementById('brandTitleFooter').textContent = state.brandName;
-      document.querySelectorAll('.brand-name-inline').forEach(el => {
-        el.textContent = state.brandName;
-      });
-      updateWhatsAppPreview();
-      showToast(`Vista previa actualizada a "${state.brandName}"`, "🌷");
-    }
-
-    function promptCustomName() {
-      const modal = document.getElementById('customNameModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('customBrandInput').value = state.brandName;
-      document.getElementById('customBrandInput').focus();
-    }
-
-    function closeCustomNameModal() {
-      const modal = document.getElementById('customNameModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function applyCustomBrandName() {
-      const val = document.getElementById('customBrandInput').value;
-      if (val && val.trim()) {
-        changeBrandName(val);
-      }
-      closeCustomNameModal();
-    }
-
-    // Renderizar catálogo de productos
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const emptyState = document.getElementById('emptySearchState');
-
-      const filtered = products.filter(product => {
-        const matchesCat =
-          state.selectedCategory === "Todo" ||
-          product.brand === state.selectedCategory ||
-          product.category === state.selectedCategory;
-
-        const q = state.searchQuery.toLowerCase();
-        const matchesSearch =
-          product.name.toLowerCase().includes(q) ||
-          product.brand.toLowerCase().includes(q) ||
-          product.description.toLowerCase().includes(q);
-
-        return matchesCat && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      grid.innerHTML = filtered.map(product => {
-        const displayIcon = product.emoji || product.icon;
-        const brandBadgeColor = product.brand === "Trendy"
-          ? "bg-peach-100 text-peach-500 border-peach-200"
-          : "bg-sage-100 text-sage-800 border-sage-200";
-
-        return `
-          <article class="bg-white rounded-3xl border border-peach-100 shadow-xs hover:shadow-md transition flex flex-col justify-between overflow-hidden group">
-            <div>
-              <!-- Cabecera visual del producto -->
-              <div class="relative h-44 bg-gradient-to-br ${product.bgGradient} flex items-center justify-center p-6 border-b border-peach-100/60">
-                <span class="text-6xl group-hover:scale-110 transition duration-300 select-none">${displayIcon}</span>
-                
-                <!-- Etiqueta Marca -->
-                <span class="absolute top-3.5 left-3.5 text-[11px] font-bold px-2.5 py-1 rounded-full border ${brandBadgeColor}">
-                  ${product.brand}
-                </span>
-
-                <!-- Etiqueta Destacado -->
-                <span class="absolute top-3.5 right-3.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/90 text-stone-700 shadow-2xs">
-                  ${product.badge}
-                </span>
-              </div>
-
-              <!-- Información -->
-              <div class="p-5">
-                <span class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">${product.category}</span>
-                <h3 class="font-bold text-stone-800 text-base mt-0.5 leading-snug">${product.name}</h3>
-                <p class="text-xs text-stone-500 mt-2 leading-relaxed">${product.description}</p>
-
-                <!-- Selector de tono -->
-                <div class="mt-3.5">
-                  <label class="block text-[11px] font-medium text-stone-500 mb-1">Tono / Presentación:</label>
-                  <select onchange="updateProductTone(${product.id}, this.value)" class="w-full text-xs bg-cream border border-peach-200 rounded-xl px-2.5 py-1.5 text-stone-700 focus:outline-none focus:ring-2 focus:ring-peach-300">
-                    ${product.tones.map(t => `<option value="${t}" ${state.selectedTones[product.id] === t ? 'selected' : ''}>${t}</option>`).join('')}
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <!-- Precio y Botón -->
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
-              <div>
-                <span class="block text-[10px] text-stone-400">Precio</span>
-                <span class="font-bold text-lg text-stone-800">${formatCOP(product.price)}</span>
-              </div>
-              <button onclick="addToCart(${product.id})" class="inline-flex items-center gap-1.5 bg-peach-400 hover:bg-peach-500 active:scale-95 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
-                <span>+ Agregar</span>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // Renderizar tarjetas de llaveros tejidos
-    function renderGiftCards() {
-      const container = document.getElementById('giftCardsGrid');
-      container.innerHTML = giftOptions.map(gift => {
-        const isSelected = state.selectedGift.name === gift.name;
-        return `
-          <div onclick="selectGift('${gift.name}', '${gift.emoji}')" class="rounded-3xl p-6 transition cursor-pointer border-2 ${isSelected ? 'bg-white border-peach-400 shadow-md' : 'bg-white/80 border-sage-200 hover:bg-white'}">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-4xl">${gift.emoji}</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${isSelected ? 'bg-peach-100 text-peach-500' : 'bg-sage-100 text-sage-700'}">
-                ${isSelected ? '✓ Elegido' : 'Gratis $0'}
-              </span>
-            </div>
-            <h3 class="font-bold text-stone-800 text-base">${gift.name}</h3>
-            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${gift.desc}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // Filtros y búsqueda
-    function setCategory(cat) {
-      state.selectedCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.textContent.trim().startsWith(cat) || (cat === 'Combos' && btn.textContent.includes('Combos'))) {
-          btn.className = "cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-stone-800 text-white transition cursor-pointer";
-        } else {
-          btn.className = "cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-stone-700 border border-peach-200 hover:bg-peach-50 transition cursor-pointer";
-        }
-      });
-      renderProducts();
-    }
-
-    function filterProducts() {
-      const val = document.getElementById('searchInput').value;
-      document.getElementById('searchInputMobile').value = val;
-      state.searchQuery = val;
-      renderProducts();
-    }
-
-    function syncSearch(val) {
-      document.getElementById('searchInput').value = val;
-      state.searchQuery = val;
-      renderProducts();
-    }
-
-    function resetFilters() {
-      state.selectedCategory = "Todo";
-      state.searchQuery = "";
-      document.getElementById('searchInput').value = "";
-      document.getElementById('searchInputMobile').value = "";
-      setCategory("Todo");
-    }
-
-    function updateProductTone(productId, tone) {
-      state.selectedTones[productId] = tone;
-    }
-
-    // Selección del regalo tejido
-    function selectGift(name, emoji) {
-      state.selectedGift = { name, emoji };
-      
-      // Actualizar Hero
-      document.getElementById('heroGiftEmoji').textContent = emoji;
-      document.getElementById('heroGiftTitle').textContent = `Llaverito ${name}`;
-      
-      // Actualizar pills del Hero
-      document.querySelectorAll('.gift-pill').forEach(pill => {
-        if (pill.textContent.includes(name.split(' ')[0])) {
-          pill.classList.add('border-2', 'border-peach-400', 'bg-white');
-          pill.classList.remove('border', 'border-peach-200', 'bg-white/70');
-        } else {
-          pill.classList.remove('border-2', 'border-peach-400', 'bg-white');
-          pill.classList.add('border', 'border-peach-200', 'bg-white/70');
-        }
-      });
-
-      // Actualizar Carrito
-      document.getElementById('cartGiftEmoji').textContent = emoji;
-      document.getElementById('cartGiftName').textContent = name;
-      document.getElementById('cartGiftSelect').value = `${name}|${emoji}`;
-
-      renderGiftCards();
-      updateWhatsAppPreview();
-      showToast(`Regalo elegido: ${emoji} ${name}`, "🧶");
-    }
-
-    function selectGiftFromSelect(val) {
-      const [name, emoji] = val.split('|');
-      selectGift(name, emoji);
-    }
-
-    // Lógica del Carrito
-    function addToCart(productId) {
-      const product = products.find(p => p.id === productId);
-      const chosenTone = state.selectedTones[productId];
-      const existingIndex = state.cart.findIndex(item => item.id === productId && item.tone === chosenTone);
-
-      if (existingIndex > -1) {
-        state.cart[existingIndex].qty += 1;
-      } else {
-        state.cart.push({
-          id: product.id,
-          name: product.name,
-          brand: product.brand,
-          price: product.price,
-          tone: chosenTone,
-          emoji: product.emoji || product.icon,
-          qty: 1
-        });
-      }
-
-      updateCartUI();
-      showToast(`Agregaste ${product.name}`, "🛍️");
-    }
-
-    function changeQty(index, delta) {
-      state.cart[index].qty += delta;
-      if (state.cart[index].qty <= 0) {
-        state.cart.splice(index, 1);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const badge = document.getElementById('cartCountBadge');
-      const container = document.getElementById('cartItemsContainer');
-      const subtotalEl = document.getElementById('cartSubtotal');
-      const checkoutForm = document.getElementById('checkoutFormSection');
-      const sendBtn = document.getElementById('sendWhatsAppBtn');
-
-      const totalItems = state.cart.reduce((acc, item) => acc + item.qty, 0);
-      const subtotal = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-
-      badge.textContent = totalItems;
-      subtotalEl.textContent = `${formatCOP(subtotal)} COP`;
-
-      if (state.cart.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-10 bg-white rounded-2xl border border-peach-100">
-            <p class="text-3xl mb-2">🛍️</p>
-            <p class="text-sm font-medium text-stone-700">Tu carrito está vacío</p>
-            <p class="text-xs text-stone-400 mt-1">Agrega productos de Trendy o Engol para ver cómo se arma el pedido.</p>
-          </div>
-        `;
-        checkoutForm.classList.add('hidden');
-        sendBtn.disabled = true;
-      } else {
-        checkoutForm.classList.remove('hidden');
-        sendBtn.disabled = false;
-
-        container.innerHTML = state.cart.map((item, idx) => `
-          <div class="bg-white rounded-2xl p-3.5 border border-peach-100 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-xl bg-peach-50 flex items-center justify-center text-xl shrink-0">
-                ${item.emoji}
-              </div>
-              <div class="min-w-0">
-                <span class="text-[10px] font-bold uppercase text-peach-500">${item.brand}</span>
-                <h4 class="text-xs font-bold text-stone-800 truncate">${item.name}</h4>
-                <p class="text-[11px] text-stone-500 truncate">${item.tone}</p>
-                <p class="text-xs font-semibold text-stone-700 mt-0.5">${formatCOP(item.price * item.qty)}</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 bg-cream border border-peach-200 rounded-xl p-1 shrink-0">
-              <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-lg hover:bg-peach-100 text-stone-700 font-bold text-xs cursor-pointer">-</button>
-              <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
-              <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-lg hover:bg-peach-100 text-stone-700 font-bold text-xs cursor-pointer">+</button>
-            </div>
-          </div>
-        `).join('');
-
-        updateWhatsAppPreview();
-      }
-    }
-
-    function updateWhatsAppPreview() {
-      const previewBox = document.getElementById('whatsappPreviewBox');
-      if (!previewBox || state.cart.length === 0) return;
-
-      const name = document.getElementById('customerName').value.trim() || "Clienta";
-      const city = document.getElementById('customerCity').value.trim() || "Por confirmar";
-      const payment = document.getElementById('paymentMethod').value;
-      const subtotal = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-
-      const itemsLines = state.cart
-        .map(item => `• ${item.qty}x ${item.name} (${item.brand} - ${item.tone}): ${formatCOP(item.price * item.qty)}`)
-        .join('\n');
-
-      const message = `¡Hola *${state.brandName}*! 🌷 Quiero hacer este pedido:\n\n` +
-        `*Productos:*\n${itemsLines}\n\n` +
-        `🎁 *Regalo tejido elegido:* ${state.selectedGift.emoji} ${state.selectedGift.name} ($0)\n` +
-        `💰 *Subtotal:* ${formatCOP(subtotal)} COP\n\n` +
-        `👤 *Nombre:* ${name}\n` +
-        `📍 *Ciudad:* ${city}\n` +
-        `💳 *Pago:* ${payment}\n\n` +
-        `¿Me confirman el valor del envío para transferir? ✨`;
-
-      previewBox.textContent = message;
-    }
-
-    function copyWhatsAppMessage() {
-      const text = document.getElementById('whatsappPreviewBox').textContent;
-      const tempTextArea = document.createElement('textarea');
-      tempTextArea.value = text;
-      document.body.appendChild(tempTextArea);
-      tempTextArea.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempTextArea);
-      showToast("Mensaje copiado al portapapeles", "📋");
-    }
-
-    function simulateWhatsAppSend() {
-      copyWhatsAppMessage();
-      showToast("¡Listo! En la tienda real esto abriría tu WhatsApp Business con el pedido cargado.", "📲");
-    }
-
-    function toggleCart(open) {
-      const drawer = document.getElementById('cartDrawer');
-      const backdrop = document.getElementById('cartBackdrop');
-      if (open) {
-        drawer.classList.remove('translate-x-full');
-        backdrop.classList.remove('hidden');
-      } else {
-        drawer.classList.add('translate-x-full');
-        backdrop.classList.add('hidden');
-      }
-    }
-
-    let toastTimeout;
-    function showToast(msg, icon = "✨") {
-      const toast = document.getElementById('toastNotification');
-      document.getElementById('toastMessage').textContent = msg;
-      document.getElementById('toastIcon').textContent = icon;
-      toast.classList.remove('opacity-0', 'pointer-events-none');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'pointer-events-none');
-      }, 2800);
-    }
-
-    // Inicializar vista al cargar
-    window.addEventListener('DOMContentLoaded', () => {
-      renderProducts();
-      renderGiftCards();
-      updateCartUI();
-    });
-  </script>
+<body>
+<div class="top">🌸 Compras desde $150.000 COP: tejido gratis · Envíos a toda Colombia</div>
+<header>
+<div class="logo">Uba<span>Beaty</span></div>
+<nav><a href="#beneficios">Beneficios</a><a href="#catalogo">Catálogo</a><a href="#tejidos">Tejidos</a><a class="cartbtn" href="#tienda">🛍️ Carrito (<span id="cnt">0</span>)</a></nav>
+</header>
+
+<div class="hero">
+<div>
+<h1>Tu mejor versión <em>empieza aquí</em></h1>
+<p>Maquillaje, cuidado personal y detalles tejidos a mano para ti, para él y para los peques. Compra desde $150.000 y llévate un regalo.</p>
+<div class="cta"><a class="btn b1" href="#catalogo">Ver catálogo</a><a class="btn b2" href="#tienda">Ver mi carrito</a></div>
+</div>
+<div class="art"><div class="blob">💄</div><div class="blob">🌿</div><div class="blob">🧶</div></div>
+</div>
+
+<div class="mq"><div><span>✨ Envíos a toda Colombia</span><span>🎁 Tejido gratis desde $150.000</span><span>🧶 Hecho a mano</span><span>💕 Cuidado para toda la familia</span><span>🌿 Productos suaves con tu piel</span><span>✨ Envíos a toda Colombia</span><span>🎁 Tejido gratis desde $150.000</span><span>🧶 Hecho a mano</span><span>💕 Cuidado para toda la familia</span><span>🌿 Productos suaves con tu piel</span></div></div>
+<section id="categorias"><div class="head"><h2>Compra por categoría</h2><p>Encuentra lo que buscas en un toque</p></div><div class="tiles"><a class="tile" href="#catalogo" data-cat="Labios"><span>💄</span>Labios</a><a class="tile" href="#catalogo" data-cat="Rostro"><span>🌸</span>Rostro</a><a class="tile" href="#catalogo" data-cat="Ojos"><span>👁️</span>Ojos</a><a class="tile" href="#catalogo" data-cat="Cuidado personal"><span>🫧</span>Cuidado personal</a><a class="tile" href="#catalogo" data-cat="Para él"><span>🧔</span>Para él</a><a class="tile" href="#catalogo" data-cat="Para los peques"><span>🎀</span>Para los peques</a><a class="tile" href="#catalogo" data-cat="Accesorios"><span>🖌️</span>Accesorios</a><a class="tile" href="#catalogo" data-cat="Tejidos"><span>🧶</span>Tejidos</a></div></section>
+<section id="beneficios">
+<div class="head"><h2>Por qué Uba Beaty</h2><p>Pequeños detalles que hacen tu compra especial</p></div>
+<div class="perks">
+<div class="perk"><div class="i">🎁</div><h3>Tejido gratis</h3><p>En compras de maquillaje desde $150.000 COP elige un llavero o accesorio tejido.</p></div>
+<div class="perk"><div class="i">🧶</div><h3>Hecho a mano</h3><p>Los tejidos también se venden por separado si aún no llegas al monto.</p></div>
+<div class="perk"><div class="i">📦</div><h3>Envíos</h3><p>Pedidos coordinados por WhatsApp a toda Colombia.</p></div>
+</div>
+</section>
+
+<section id="catalogo">
+<div class="head"><h2>Catálogo</h2><p>Busca, filtra y agrega a tu carrito</p></div>
+<div class="tools">
+<div class="chips" id="chips"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<input id="q" type="search" placeholder="Buscar producto…" aria-label="Buscar">
+<select id="ord" aria-label="Ordenar"><option value="">Ordenar</option><option value="t">En tendencia</option><option value="v">Más vendidos</option><option value="a">Precio: menor a mayor</option><option value="d">Precio: mayor a menor</option></select>
+</div>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="tejidos">
+<div class="knit">
+<div class="big">🧶</div>
+<div>
+<h2>Detalles tejidos</h2>
+<p>Con compras de $150.000 o más, un tejido va por nuestra cuenta. Si no llegas al monto, puedes comprarlo por separado.</p>
+<button class="btn b3" type="button" data-cat="Tejidos">Ver tejidos</button>
+</div>
+</div>
+</section>
+
+<section id="tienda">
+<div class="head"><h2>Tu carrito</h2><p>Revisa tu pedido y finalízalo</p></div>
+<div class="box">
+<div id="promo"></div>
+<div class="bar"><i id="bar"></i></div>
+<div id="items"></div>
+<div id="giftBox"></div>
+<div class="cols"><input id="nom" placeholder="Tu nombre" aria-label="Nombre"><input id="ciu" placeholder="Ciudad" aria-label="Ciudad"></div>
+<div class="tot"><span>Total</span><span id="total"></span></div>
+<div class="acts"><button class="btn b1" id="wa" type="button">Pedir por WhatsApp</button><button class="btn b2" id="cp" type="button">Copiar resumen</button><button class="btn b2" id="clr" type="button">Vaciar</button></div>
+<pre id="sum" hidden></pre>
+</div>
+</section>
+
+<section id="como"><div class="head"><h2>Cómo comprar</h2><p>Fácil, rápido y sin complicaciones</p></div><div class="steps">
+<div class="step"><h3>Elige tus favoritos</h3><p>Explora el catálogo y agrega lo que más te guste.</p></div>
+<div class="step"><h3>Arma tu carrito</h3><p>Con $150.000 o más en productos, tu tejido va por nuestra cuenta.</p></div>
+<div class="step"><h3>Pide por WhatsApp</h3><p>Envía tu pedido y coordinamos el pago y el envío.</p></div></div></section>
+<section id="opiniones"><div class="head"><h2>Lo que dicen nuestras clientas</h2><p>Opiniones de ejemplo, cámbialas por las reales</p></div><div class="tests">
+<div class="tst"><div class="st">★★★★★</div><p>Los colores son hermosos y duran todo el día. El llavero tejido fue un detallazo.</p><b>Camila R.</b></div>
+<div class="tst"><div class="st">★★★★★</div><p>Pedí cuidado personal para mi pareja y le encantó. Súper atentos por WhatsApp.</p><b>Andrés M.</b></div>
+<div class="tst"><div class="st">★★★★★</div><p>Mi hija ama su kit lavable. Producto suave y muy bonito.</p><b>Laura P.</b></div></div></section>
+<footer><div class="fg"><div><div class="logo" style="margin-bottom:8px">Uba<span>Beaty</span></div>Maquillaje y cuidado para toda la familia, con detalles tejidos a mano.</div>
+<div><h4>Explora</h4><a href="#catalogo">Catálogo</a><a href="#categorias">Categorías</a><a href="#tejidos">Tejidos</a><a href="#tienda">Carrito</a></div>
+<div><h4>Contacto</h4><a href="#tienda">Pedidos por WhatsApp</a><a href="#como">Cómo comprar</a><b>@ubabeaty</b></div></div>
+<div class="cp">© 2026 Uba Beaty. Todos los derechos reservados.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const META=150000, WA=""; // WA: pon tu número con indicativo, ej. "573001234567"
+const P=[
+{id:1,n:"Labial cremoso rosa",c:"Labios",p:28000,e:"💄",b:"#e6eedd",t:"Nuevo",s:["#e98fa8","#d6718d","#f3b8c4"]},
+{id:2,n:"Brillo labial nude",c:"Labios",p:22000,e:"✨",b:"#f5eedd",s:["#e8c9b0","#d9b39a"]},
+{id:3,n:"Tinta de labios cereza",c:"Labios",p:26000,e:"🍒",b:"#e6eedd",t:"Más vendido",s:["#c9506d","#e98fa8"]},
+{id:4,n:"Rubor en crema",c:"Rostro",p:32000,e:"🌸",b:"#e6eedd",s:["#f3b8c4","#e98fa8","#e8c9b0"]},
+{id:5,n:"Base ligera",c:"Rostro",p:48000,e:"🧴",b:"#f5eedd",s:["#f1d9c4","#e6c4a5","#d4a985"]},
+{id:6,n:"Iluminador perla",c:"Rostro",p:35000,e:"🌟",b:"#dbe6d3",t:"Nuevo",s:["#f7ecd9","#f3d9e0"]},
+{id:7,n:"Paleta de sombras pastel",c:"Ojos",p:52000,e:"🎨",b:"#dbe6d3",t:"Más vendido",s:["#dbe6d3","#e6eedd","#f5eedd","#c9ddc9"]},
+{id:8,n:"Pestañina volumen",c:"Ojos",p:30000,e:"👁️",b:"#e6eedd",s:["#4a3b3f"]},
+{id:9,n:"Set de brochas",c:"Accesorios",p:45000,e:"🖌️",b:"#f5eedd",s:["#dbe6d3","#e6eedd"]},
+{id:10,n:"Espejo de bolsillo",c:"Accesorios",p:18000,e:"🪞",b:"#dbe6d3",s:["#e6eedd","#dbe6d3"]},
+{id:13,n:"Crema hidratante facial",c:"Cuidado personal",p:38000,e:"🫧",b:"#dbe6d3",t:"Nuevo",s:["#f7f3ea"]},
+{id:14,n:"Protector solar facial",c:"Cuidado personal",p:42000,e:"☀️",b:"#f5eedd",t:"Más vendido",s:["#f9e3b8"]},
+{id:15,n:"Agua micelar",c:"Cuidado personal",p:27000,e:"💧",b:"#dbe6d3",s:["#e6f2f4"]},
+{id:16,n:"Exfoliante labial",c:"Cuidado personal",p:19000,e:"🍓",b:"#e6eedd",s:["#f3b8c4"]},
+{id:17,n:"Mascarilla facial de arroz",c:"Cuidado personal",p:24000,e:"🌾",b:"#f5eedd",s:["#f7f3ea"]},
+{id:18,n:"Gel limpiador facial",c:"Para él",p:29000,e:"🧼",b:"#dbe6d3",t:"Nuevo",s:["#e6f2f4"]},
+{id:19,n:"Hidratante matificante",c:"Para él",p:36000,e:"🧴",b:"#f5eedd",s:["#f7f3ea"]},
+{id:20,n:"Bálsamo labial neutro",c:"Para él",p:15000,e:"🫙",b:"#f5eedd",s:["#e8c9b0"]},
+{id:21,n:"Gel transparente para cejas",c:"Para él",p:21000,e:"🪮",b:"#dbe6d3",s:["#f5eedd"]},
+{id:22,n:"Brillo labial de fresa",c:"Para los peques",p:14000,e:"🍓",b:"#e6eedd",t:"Más vendido",s:["#f3b8c4","#e98fa8"]},
+{id:23,n:"Set de esmaltes al agua",c:"Para los peques",p:24000,e:"💅",b:"#e6eedd",t:"Nuevo",s:["#e6eedd","#dbe6d3","#f5eedd"]},
+{id:24,n:"Kit de maquillaje infantil lavable",c:"Para los peques",p:39000,e:"🎨",b:"#dbe6d3",s:["#e6eedd","#dbe6d3","#f7ecd9"]},
+{id:25,n:"Glitter suave para el cuerpo",c:"Para los peques",p:17000,e:"✨",b:"#f5eedd",s:["#f7ecd9","#f3d9e0"]},
+{id:26,n:"Set de moños y diademas",c:"Para los peques",p:20000,e:"🎀",b:"#e6eedd",s:["#e6eedd","#dbe6d3","#f5eedd"]},
+{id:11,n:"Llavero tejido",c:"Tejidos",p:12000,e:"🧶",b:"#dbe6d3",t:"Hecho a mano",x:1,s:["#dbe6d3","#e6eedd","#f5eedd"]},
+{id:12,n:"Accesorio tejido para el pelo",c:"Tejidos",p:15000,e:"🎀",b:"#e6eedd",t:"Hecho a mano",x:1,s:["#e6eedd","#dbe6d3","#f5eedd"]}
+];
+// Orden por ids de producto (el primero es el más popular). Ajústalos a tus datos reales.
+const TREND=[6,13,23,1,7,12,11,4,18,3,17,22,8,2,5,15,24,9,16,10,14,19,25,21,20,26];
+const SALES=[3,22,14,7,1,5,4,8,13,2,6,18,15,11,12,24,9,16,17,19,10,23,20,21,25,26];
+const cats=["Todo",...new Set(P.map(x=>x.c))];
+let cat="Todo",cart={},gift="";
+try{cart=JSON.parse(localStorage.getItem("ub_cart")||"{}");gift=localStorage.getItem("ub_gift")||""}catch(e){}
+const $=i=>document.getElementById(i);
+const money=n=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
+function save(){try{localStorage.setItem("ub_cart",JSON.stringify(cart));localStorage.setItem("ub_gift",gift)}catch(e){}}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1600)}
+
+function chips(){$("chips").innerHTML=cats.map(c=>`<button type="button" class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("")}
+function grid(){
+ const q=$("q").value.trim().toLowerCase(),o=$("ord").value;
+ let l=P.filter(x=>(cat==="Todo"||x.c===cat)&&x.n.toLowerCase().includes(q));
+ if(o==="t")l.sort((a,b)=>TREND.indexOf(a.id)-TREND.indexOf(b.id));
+ if(o==="v")l.sort((a,b)=>SALES.indexOf(a.id)-SALES.indexOf(b.id));
+ if(o==="a")l.sort((a,b)=>a.p-b.p);if(o==="d")l.sort((a,b)=>b.p-a.p);
+ $("grid").innerHTML=l.length?l.map(x=>`<div class="card"><div class="pic" style="background:${x.b}">${x.t?`<span class="tag">${x.t}</span>`:""}${x.e}</div><small>${x.c}</small><h3>${x.n}</h3><div class="sw">${x.s.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="pr"><b>${money(x.p)}</b><button type="button" class="add" data-add="${x.id}">Agregar</button></div></div>`).join(""):`<div class="empty">No encontramos productos 🌿</div>`;
+}
+function sub(){return P.filter(x=>!x.x).reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
+function total(){return P.reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
+function lines(){return P.filter(x=>cart[x.id])}
+function draw(){
+ const s=sub(),ok=s>=META,L=lines();
+ $("cnt").textContent=L.reduce((a,x)=>a+cart[x.id],0);
+ $("bar").style.width=Math.min(100,s/META*100)+"%";
+ $("promo").innerHTML=ok?`<div class="msg">🎉 ¡Lo lograste! Tu maquillaje suma ${money(s)}. Elige tu tejido gratis.</div>`:`<div class="msg">Llevas ${money(s)} en maquillaje. Te faltan <b>${money(META-s)}</b> para tu tejido gratis (o compra el tejido por separado).</div>`;
+ if(!ok)gift="";
+ $("items").innerHTML=L.length?L.map(x=>`<div class="row"><div class="e">${x.e}</div><div>${x.n}<br><small>${money(x.p)} c/u</small></div><div class="q"><button type="button" data-m="${x.id}">−</button>${cart[x.id]}<button type="button" data-add="${x.id}">+</button></div><b class="sum">${money(x.p*cart[x.id])}</b></div>`).join(""):`<div style="color:var(--mut);padding:14px 0">Tu carrito está vacío. Agrega productos desde el catálogo 🌸</div>`;
+ $("giftBox").innerHTML=ok?`<b>🎁 Tu tejido gratis:</b><div class="gift"><label><input type="radio" name="g" value="Llavero tejido" ${gift==="Llavero tejido"?"checked":""}> 🧶 Llavero</label><label><input type="radio" name="g" value="Accesorio tejido" ${gift==="Accesorio tejido"?"checked":""}> 🎀 Accesorio</label></div>`:"";
+ $("total").textContent=money(total());
+ $("sum").hidden=true;save();
+}
+function summary(){
+ const L=lines();
+ if(!L.length)return"Agrega al menos un producto a tu pedido.";
+ if(sub()>=META&&!gift)return"Elige tu tejido gratis (llavero o accesorio) antes de continuar.";
+ const n=$("nom").value.trim(),c=$("ciu").value.trim();
+ return"Pedido Uba Beaty 🌸\n"+(n?`Nombre: ${n}\n`:"")+(c?`Ciudad: ${c}\n`:"")+"\n"+L.map(x=>`${cart[x.id]} x ${x.n} — ${money(x.p*cart[x.id])}`).join("\n")+(gift?`\n1 x ${gift} — GRATIS`:"")+`\n\nTotal: ${money(total())}`;
+}
+function ready(t){return t.startsWith("Pedido")}
+document.addEventListener("click",e=>{
+ const d=(e.target.closest("[data-cat],[data-add],[data-m]")||e.target).dataset;
+ if(d.cat){cat=d.cat;chips();grid();if(e.target.classList.contains("b3"))location.hash="catalogo"}
+ if(d.add){cart[d.add]=(cart[d.add]||0)+1;draw();toast("Agregado a tu carrito ✨")}
+ if(d.m){cart[d.m]--;if(cart[d.m]<=0)delete cart[d.m];draw()}
+});
+document.addEventListener("change",e=>{if(e.target.name==="g"){gift=e.target.value;save()}});
+$("q").oninput=grid;$("ord").onchange=grid;
+$("clr").onclick=()=>{cart={};gift="";draw()};
+$("wa").onclick=()=>{const t=summary();if(!ready(t)){$("sum").hidden=false;$("sum").textContent=t;return}
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank")};
+$("cp").onclick=async()=>{const t=summary();$("sum").hidden=false;$("sum").textContent=t;
+ if(ready(t)){try{await navigator.clipboard.writeText(t);toast("Resumen copiado 📋")}catch(e){}}};
+chips();grid();draw();
+if("IntersectionObserver" in window){const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.06});document.querySelectorAll("section:not(#tienda)").forEach(x=>{x.classList.add("rv");io.observe(x)})}
+</script>
 </body>
 </html>
