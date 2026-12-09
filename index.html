@@ -181,18 +181,7 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 <div id="items"></div>
 <div id="giftBox"></div>
 <div class="cols"><input id="nom" placeholder="Tu nombre" aria-label="Nombre"><input id="ciu" placeholder="Ciudad" aria-label="Ciudad"></div>
-<!-- CAMBIO 1: solo envío local o envío nacional (sin opción de tienda física) -->
-<div class="ship">
-  <label for="env">Tipo de envío</label>
-  <select id="env" aria-label="Tipo de envío">
-    <option value="local">Envío local ($7.000)</option>
-    <option value="nacional">Envío nacional ($14.000)</option>
-  </select>
-</div>
-<div class="breakdown">
-  <div><span>Subtotal productos</span><span id="subTxt">$0</span></div>
-  <div><span>Envío estimado</span><span id="shipTxt">$0</span></div>
-</div>
+
 <div class="tot"><span>Total</span><span id="total"></span></div>
 <div class="acts">
   <a class="btn b1" id="wa" href="#" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
@@ -304,8 +293,7 @@ function total(){return P.reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
 function lines(){return P.filter(x=>cart[x.id])}
 function draw(){
  const s=sub(),ok=s>=META,L=lines();
-  // CAMBIO 2: indica "Gratis" si aplica el beneficio de envío local gratis
- const freeLocal=L.length>0&&shipMode==="local"&&ok;
+  
  $("cnt").textContent=L.reduce((a,x)=>a+cart[x.id],0);
  $("bar").style.width=Math.min(100,s/META*100)+"%";
  $("promo").innerHTML=ok?`<div class="msg">🎉 ¡Lo lograste! Tu maquillaje suma ${money(s)}. Elige tu tejido gratis.</div>`:`<div class="msg">Llevas ${money(s)} en maquillaje. Te faltan <b>${money(META-s)}</b> para tu tejido gratis (o compra el tejido por separado).</div>`;
@@ -320,8 +308,7 @@ function summary(){
  if(!L.length)return"Agrega al menos un producto a tu pedido.";
  if(sub()>=META&&!gift)return"Elige tu tejido gratis (llavero o accesorio) antes de continuar.";
  const n=$("nom").value.trim(),c=$("ciu").value.trim();
-  // CAMBIO 3: muestra "Gratis" en el resumen del pedido si el envío local es bonificado
- const freeLocal=L.length>0&&shipMode==="local"&&sub()>=META;
+
  const shipLabel=freeLocal?"Gratis":money(sh);
  return"Pedido Uba Beauty 🌸\n"+(n?`Nombre: ${n}\n`:"")+(c?`Ciudad: ${c}\n`:"")+"\n"+L.map(x=>`${cart[x.id]} x ${x.n}${tt(x.id)} — ${money(x.p*cart[x.id])}`).join("\n")+(gift?`\n1 x ${gift} — GRATIS`:"")+`\n\nTotal: ${money(total())}`;
 }
