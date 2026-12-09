@@ -161,15 +161,21 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 </div>
 <div class="grid" id="grid"></div>
 </section>
+  
 
+<!-- NUEVO VITRINA TEJIDOS: vitrina dedicada para mostrar los tejidos hechos a mano -->
 <section id="tejidos">
-<div class="knit">
-<div class="big">🧶</div>
-<div>
-<h2>Detalles tejidos</h2>
-<p>Con compras de $150.000 o más, un tejido va por nuestra cuenta. Si no llegas al monto, puedes comprarlo por separado.</p>
-<button class="btn b3" type="button" data-cat="Tejidos">Ver tejidos</button>
-</div>
+<div class="knit-wrap">
+  <div class="knit-top">
+    <div class="big">🧶</div>
+    <div>
+      <h2>Catálogo de tejidos hechos a mano</h2>
+      <p>Piezas únicas elaboradas a crochet. Llévalas como regalo en compras de maquillaje desde $150.000 o pídelas por separado.</p>
+    </div>
+    <button class="btn b3" type="button" data-cat="Tejidos">Filtrar en catálogo</button>
+  </div>
+  <div class="knit-status" id="knitStatus"></div>
+  <div class="knit-grid" id="knitGrid"></div>
 </div>
 </section>
 
@@ -276,6 +282,14 @@ function grid(){
  if(o==="v")l.sort((a,b)=>SALES.indexOf(a.id)-SALES.indexOf(b.id));
  if(o==="a")l.sort((a,b)=>a.p-b.p);if(o==="d")l.sort((a,b)=>b.p-a.p);
  $("grid").innerHTML=l.length?l.map(x=>`<div class="card"><div class="pic" style="background:${x.b}" data-v="${x.id}"><img class="ci" src="img/${x.id}-1.jpg" alt="" loading="lazy" onerror="this.remove()">${x.t?`<span class="tag">${x.t}</span>`:""}${x.e}</div><small>${x.m?x.m+" · ":""}${x.c}</small><h3 data-v="${x.id}">${x.n}</h3><button type="button" class="vd" data-v="${x.id}">Ver detalle</button><div class="sw">${x.s.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="pr"><b>${money(x.p)}</b><button type="button" class="add" data-add="${x.id}">Agregar</button></div></div>`).join(""):`<div class="empty">No encontramos productos 🌿</div>`;
+}
+  // NUEVO VITRINA TEJIDOS: renderiza las tarjetas de tejidos y actualiza el mensaje según el monto de maquillaje
+function knitShowcase(){
+ const items=P.filter(x=>x.c==="Tejidos"),s=sub(),ok=s>=META;
+ $("knitStatus").innerHTML=ok
+  ?`🎁 ¡Ya calificas para tu tejido gratis! Puedes elegirlo en tu carrito o sumar más tejidos por separado.`
+  :`🧶 Compra individual disponible · Te faltan <b>${money(Math.max(0,META-s))}</b> en maquillaje para llevar uno gratis.`;
+ $("knitGrid").innerHTML=items.map(x=>`<div class="knit-card"><div class="kpic" style="background:${x.b}" data-v="${x.id}"><img class="ci" src="img/${x.id}-1.jpg" alt="" loading="lazy" onerror="this.remove()">${x.e}</div><small>Hecho a mano · ${x.m}</small><h3 data-v="${x.id}">${x.n}</h3><div class="sw">${x.s.map(c=>`<i style="background:${c}"></i>`).join("")}</div><div class="kfoot"><b>${money(x.p)}</b><button type="button" class="add" data-add="${x.id}">Agregar</button></div></div>`).join("");
 }
 function sub(){return P.filter(x=>!x.x).reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
   function itemsSubtotal(){return P.reduce((s,x)=>s+(cart[x.id]||0)*x.p,0)}
