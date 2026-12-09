@@ -176,8 +176,11 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 <div id="giftBox"></div>
 <div class="cols"><input id="nom" placeholder="Tu nombre" aria-label="Nombre"><input id="ciu" placeholder="Ciudad" aria-label="Ciudad"></div>
 <div class="tot"><span>Total</span><span id="total"></span></div>
-<div class="acts"><button class="btn b1" id="wa" type="button">Pedir por WhatsApp</button><button class="btn b2" id="cp" type="button">Copiar resumen</button><button class="btn b2" id="clr" type="button">Vaciar</button></div>
- <small id="waTarget" style="display:block;margin-top:8px;color:var(--mut)"></small>
+<div class="acts">
+  <a class="btn b1" id="wa" href="#" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
+  <button class="btn b2" id="cp" type="button">Copiar resumen</button>
+  <button class="btn b2" id="clr" type="button">Vaciar</button>
+</div> <small id="waTarget" style="display:block;margin-top:8px;color:var(--mut)"></small>
 <pre id="sum" hidden></pre>
 </div>
 </section>
@@ -200,6 +203,7 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 <script>
 const META=150000, WA="573132717268"; // WA: pon tu número con indicativo, ej. "573001234567"
 const cleanWA = () => WA.replace(/\D/g, "");
+ const buildWA = (t) => `https://api.whatsapp.com/send?phone=${cleanWA()}&text=${encodeURIComponent(t)}`;
 const P=[
 {id:1,n:"Paleta de sombras Leyenda Colombiana 30 tonos",c:"Ojos",p:57000,e:"🎨",b:"#e6eedd",m:"Engol",s:["#c9a66b","#e0b8a0","#8b5a3c","#d9c8a8"]},
 {id:2,n:"Paleta de sombras Colombia Pro 42 tonos",c:"Ojos",p:67000,e:"🎨",b:"#dbe6d3",m:"Engol",s:["#e0b8a0","#b98a5e","#7a4a3a","#f1d9c0"]},
@@ -301,17 +305,18 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{if(e.target.name==="g"){gift=e.target.value;save()}});
 $("q").oninput=grid;$("ord").onchange=grid;
 $("clr").onclick=()=>{cart={};gift="";draw()};
-$("wa").onclick=()=>{const t=summary();if(!ready(t)){$("sum").hidden=false;$("sum").textContent=t;return}
-$("wa").onclick=()=>{
-  const t=summary();
-  if(!ready(t)){
-    $("sum").hidden=false;
-    $("sum").textContent=t;
-    return;
-  }
-  const url=`https://wa.me/${cleanWA()}?text=${encodeURIComponent(t)}`;
-  window.open(url,"_blank","noopener,noreferrer");
-};$("cp").onclick=async()=>{const t=summary();$("sum").hidden=false;$("sum").textContent=t;
+$("wa").onclick=(e)=>{
+ const t=summary();
+ if(!ready(t)){
+  e.preventDefault();
+  $("wa").href="#tienda";
+  $("sum").hidden=false;
+  $("sum").textContent=t;
+  return;
+ }
+ $("wa").href=buildWA(t);
+};
+$("cp").onclick=async()=>{const t=summary();$("sum").hidden=false;$("sum").textContent=t;
  if(ready(t)){try{await navigator.clipboard.writeText(t);toast("Resumen copiado 📋")}catch(e){}}};
 chips();grid();draw();
 if("IntersectionObserver" in window){const io=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.06});document.querySelectorAll("section:not(#tienda)").forEach(x=>{x.classList.add("rv");io.observe(x)})}
