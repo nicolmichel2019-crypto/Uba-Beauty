@@ -181,6 +181,18 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 <div id="items"></div>
 <div id="giftBox"></div>
 <div class="cols"><input id="nom" placeholder="Tu nombre" aria-label="Nombre"><input id="ciu" placeholder="Ciudad" aria-label="Ciudad"></div>
+<!-- CAMBIO 1: solo envío local o envío nacional (sin opción de tienda física) -->
+<div class="ship">
+  <label for="env">Tipo de envío</label>
+  <select id="env" aria-label="Tipo de envío">
+    <option value="local">Envío local ($7.000)</option>
+    <option value="nacional">Envío nacional ($14.000)</option>
+  </select>
+</div>
+<div class="breakdown">
+  <div><span>Subtotal productos</span><span id="subTxt">$0</span></div>
+  <div><span>Envío estimado</span><span id="shipTxt">$0</span></div>
+</div>
 <div class="tot"><span>Total</span><span id="total"></span></div>
 <div class="acts">
   <a class="btn b1" id="wa" href="#" target="_blank" rel="noopener noreferrer">Pedir por WhatsApp</a>
@@ -220,7 +232,9 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 
 <script>
 const META=150000, WA="573132717268"; // WA: pon tu número con indicativo, ej. "573001234567"
-const cleanWA = () => WA.replace(/\D/g, "");
+// CAMBIO 2A: solo envío local y envío nacional
+const ENV={local:{label:"Envío local",cost:7000},nacional:{label:"Envío nacional",cost:14000}};
+  const cleanWA = () => WA.replace(/\D/g, "");
  const buildWA = (t) => `https://api.whatsapp.com/send?phone=${cleanWA()}&text=${encodeURIComponent(t)}`;
 const P=[
 {id:1,n:"Paleta de sombras Leyenda Colombiana 30 tonos",c:"Ojos",p:57000,e:"🎨",b:"#e6eedd",m:"Engol",s:["#c9a66b","#e0b8a0","#8b5a3c","#d9c8a8"]},
@@ -250,7 +264,8 @@ const P=[
 const TREND=[1,10,13,2,8,19,11,18,5,6,7,3,4,9,12,14,15,16,17,20,21,22];
 const SALES=[8,5,9,12,1,13,15,10,2,14,6,7,11,16,17,18,19,3,4,20,21,22];
 const cats=["Todo",...new Set(P.map(x=>x.c))];
-let cat="Todo",cart={},gift="";
+// CAMBIO 2B: valor por defecto "local" en vez de "acordar"
+let cat="Todo",cart={},gift="",shipMode="local";
 try{cart=JSON.parse(localStorage.getItem("ub_cart")||"{}");gift=localStorage.getItem("ub_gift")||""}catch(e){}
 const $=i=>document.getElementById(i);
 const money=n=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
