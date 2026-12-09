@@ -310,7 +310,7 @@ $("wa").onclick=()=>{
     return;
   }
   const url=`https://wa.me/${cleanWA()}?text=${encodeURIComponent(t)}`;
-  window.location.href=url;
+  window.open(url,"_blank","noopener,noreferrer");
 };$("cp").onclick=async()=>{const t=summary();$("sum").hidden=false;$("sum").textContent=t;
  if(ready(t)){try{await navigator.clipboard.writeText(t);toast("Resumen copiado 📋")}catch(e){}}};
 chips();grid();draw();
