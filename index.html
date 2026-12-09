@@ -221,8 +221,6 @@ footer .logo{color:#fff}footer b{color:var(--gold)}
 
 <script>
 const META=150000, WA="573132717268"; // WA: pon tu número con indicativo, ej. "573001234567"
-// CAMBIO 2A: solo envío local y envío nacional
-const ENV={local:{label:"Envío local",cost:7000},nacional:{label:"Envío nacional",cost:14000}};
   const cleanWA = () => WA.replace(/\D/g, "");
  const buildWA = (t) => `https://api.whatsapp.com/send?phone=${cleanWA()}&text=${encodeURIComponent(t)}`;
 const P=[
