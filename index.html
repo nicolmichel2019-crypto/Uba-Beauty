@@ -256,6 +256,26 @@ const P=[
 // Orden por ids de producto (el primero es el más popular). Ajústalos a tus datos reales.
 const TREND=[1,10,13,2,8,19,11,18,5,6,7,3,4,9,12,14,15,16,17,20,21,22];
 const SALES=[8,5,9,12,1,13,15,10,2,14,6,7,11,16,17,18,19,3,4,20,21,22];
+  // NUEVO TIPO MAQUILLAJE: tipos rápidos y regla de coincidencia por producto
+const TYPES=[
+  {id:"all",label:"Todos los tipos"},
+  {id:"labios",label:"💋 Brillos y bálsamos"},
+  {id:"polvos",label:"🪶 Polvos y base"},
+  {id:"rostro_color",label:"🌸 Rubor y contorno"},
+  {id:"sombras",label:"🎨 Paletas de sombras"},
+  {id:"cejas_pestanas",label:"✨ Cejas y pestañas"},
+  {id:"kits",label:"🎁 Kits y combos"}
+];
+function matchType(x,t){
+ if(!t||t==="all")return true;
+ const name=x.n.toLowerCase();
+ if(t==="labios")return x.c==="Labios"||name.includes("labial")||name.includes("brillo")||name.includes("bálsamo");
+ if(t==="polvos")return name.includes("polvo")||name.includes("base");
+ if(t==="rostro_color")return name.includes("rubor")||name.includes("contorno");
+ if(t==="sombras")return name.includes("sombras")||name.includes("paleta");
+ if(t==="cejas_pestanas")return x.c==="Cejas y pestañas"||name.includes("cejas")||name.includes("pestañas");
+ if(t==="kits")return x.c==="Kits"||name.includes("kit")||name.includes("combo");
+ return true;
 const cats=["Todo",...new Set(P.map(x=>x.c))];
 // CAMBIO 2B: valor por defecto "local" en vez de "acordar"
 let cat="Todo",cart={},gift="",shipMode="local";
@@ -275,7 +295,11 @@ $("keepBuy").onclick=()=>$("ask").hidden=true;
 $("goCart").onclick=()=>$("ask").hidden=true;
 $("ask").onclick=e=>{if(e.target.id==="ask")$("ask").hidden=true};
 function chips(){$("chips").innerHTML=cats.map(c=>`<button type="button" class="chip ${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("")}
-function grid(){
+// NUEVO TIPO MAQUILLAJE: renderiza los botones de tipo de maquillaje
+function quickTypes(){
+ $("quickTypes").innerHTML=`<span>Tipo de maquillaje:</span>`+TYPES.map(t=>`<button type="button" class="qchip ${t.id===tipo?"on":""}" data-tipo="${t.id}">${t.label}</button>`).join("");
+}
+  function grid(){
  const q=$("q").value.trim().toLowerCase(),o=$("ord").value;
  let l=P.filter(x=>(cat==="Todo"||x.c===cat)&&x.n.toLowerCase().includes(q));
  if(o==="t")l.sort((a,b)=>TREND.indexOf(a.id)-TREND.indexOf(b.id));
