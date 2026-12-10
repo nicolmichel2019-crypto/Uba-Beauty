@@ -300,7 +300,7 @@ function summary(){
  if(!L.length)return"Agrega al menos un producto a tu pedido.";
  if(sub()>=META&&!gift)return"Elige tu tejido gratis (llavero o accesorio) antes de continuar.";
  const n=$("nom").value.trim(),c=$("ciu").value.trim();
- return"Pedido Uba Beaty 🌸\n"+(n?`Nombre: ${n}\n`:"")+(c?`Ciudad: ${c}\n`:"")+"\n"+L.map(x=>`${cart[x.id]} x ${x.n}${tt(x.id)} — ${money(x.p*cart[x.id])}`).join("\n")+(gift?`\n1 x ${gift} — GRATIS`:"")+`\n\nTotal: ${money(total())}`;
+ return"Pedido Uba Beauty 🌸\n"+(n?`Nombre: ${n}\n`:"")+(c?`Ciudad: ${c}\n`:"")+"\n"+L.map(x=>`${cart[x.id]} x ${x.n}${tt(x.id)} — ${money(x.p*cart[x.id])}`).join("\n")+(gift?`\n1 x ${gift} — GRATIS`:"")+`\n\nTotal: ${money(total())}`;
 }
 function ready(t){return t.startsWith("Pedido")}
 
